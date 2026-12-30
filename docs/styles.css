@@ -326,6 +326,7 @@ img { max-width: 100%; height: auto }
 .theme-caption { margin: 1.65rem 0 1.9rem; max-width: 32rem; font-size: 1.055rem; line-height: 1.6; min-height: 3.2em; color: #f7e6d9 }
 
 /* Ordering */
+.order-compact { display: none }
 .order h2 { margin: .34em 0 .4em -.035em; font-size: clamp(4.5rem,6.4vw,8rem) }
 .order-copy > p:not(.eyebrow) { font-size: clamp(1.05rem,1.25vw,1.25rem); color: var(--text); max-width: 27em; line-height: 1.66 }
 .order { background: #20090f; color: var(--cream); position:relative; isolation: isolate; overflow:hidden; overflow:clip }

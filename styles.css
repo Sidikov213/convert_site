@@ -65,6 +65,7 @@
 
 :root {
   --wine: #791c2b;
+  --wine-table: #20060d;
   --cherry: #891e33;
   --ink: #321d18;
   --dark: #411118;
@@ -265,6 +266,22 @@ img { max-width: 100%; height: auto }
 .cinematic .skip-intro { display: block }
 
 
+/* Both halves of the fade follow the paper, including mid-swipe. */
+.hero,.collection { --twilight:#2f0710 }
+.hero[data-world=pearl],.collection[data-current=pearl] { --twilight:#381d10 }
+.hero[data-world=sage],.collection[data-current=sage] { --twilight:#15240f }
+.hero[data-world=midnight],.collection[data-current=midnight] { --twilight:#090f24 }
+.hero::after,.collection-inner::before,.collection-inner::after {
+  content:""; position:absolute; inset:auto 0 -2px; z-index:-1; pointer-events:none;
+  height:clamp(72px,16svh,175px);
+  background-color:var(--twilight); transition:background-color .9s var(--inout);
+  mask-image:linear-gradient(transparent,#0001 21%,#0004 46%,#0009 72%,black calc(100% - 2px));
+}
+.hero::after { z-index:3 }
+.collection-inner::before { top:-2px; bottom:auto; height:clamp(110px,25svh,270px); transform:scaleY(-1) }
+.collection-inner::after { background-color:var(--wine-table) }
+.collection::after { mask-image:linear-gradient(transparent,black 23% 82%,transparent) }
+
 /* Collection */
 .collection {
   isolation: isolate; position: relative; overflow: clip; --collection: #50121e;
@@ -329,9 +346,10 @@ img { max-width: 100%; height: auto }
 .order-compact { display: none }
 .order h2 { margin: .34em 0 .4em -.035em; font-size: clamp(4.5rem,6.4vw,8rem) }
 .order-copy > p:not(.eyebrow) { font-size: clamp(1.05rem,1.25vw,1.25rem); color: var(--text); max-width: 27em; line-height: 1.66 }
-.order { background: #20090f; color: var(--cream); position:relative; isolation: isolate; overflow:hidden; overflow:clip }
+.order { background: var(--wine-table); color: var(--cream); position:relative; isolation: isolate; overflow:hidden; overflow:clip }
 .order-image {
   position:absolute; inset: -4% -2%; z-index: -1;
+  mask-image: linear-gradient(transparent 4%, #0004 7%, #000c 11%, black 15% 85%, #000c 89%, #0004 93%, transparent 96%);
   background: linear-gradient(90deg, #1d030ad9, #29091069 38%, transparent 58%),url("assets/envelopes-hero.webp") 50% 50% / cover no-repeat;
 }
 .order-layout { padding: clamp(90px,9.5vw,184px) 2% }
@@ -340,6 +358,10 @@ img { max-width: 100%; height: auto }
 .order-copy h2 em { color: #f1cbb1 }
 .order-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.9rem; margin-top: 2.5rem }
 .order-actions .ink-link { color: var(--cream); font-size: 1rem }
+footer {
+  --wine:#ffddaf; --faint-line:#ffddaf35; color:var(--cream);
+  background:linear-gradient(var(--wine-table),#140308);
+}
 .foot { padding-block: 2rem; gap: clamp(20px,4.2vw,84px); font-size: .94rem }
 .foot .brand { margin-right: auto }
 .foot .back-top { margin-left:auto; color: var(--wine) }

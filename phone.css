@@ -144,25 +144,60 @@
   .fold-labels button { width:5.4em; margin-inline:-2.7em }
   .bench-order { width:min(81vw,19.5rem); font-size:clamp(.895rem,4vw,1.04rem) }
 
-  /* Close with a centred invitation above the still life. */
-  .order-layout { width:min(88%,28rem); padding:clamp(46px,7.3svh,80px) 0 clamp(224px,66vw,28rem) }
-  .order h2 { font-size:clamp(3.35rem,15.2vw,4.75rem); margin:.32em 0 .45em; line-height:.97 }
-  .order-copy { width:100% }
-  .order-copy > p:not(.eyebrow) {
-    font-size:clamp(.923rem,3.98vw,1.055rem); line-height:1.55; margin:1em auto; text-wrap:balance;
+  /* The photograph sits between the question and the next step. */
+  .order {
+    --wine-table:#20060d;
+    --pair:min(100vw,max(14rem,76svh - 200px),32rem);
+    background:radial-gradient(ellipse 75% 46% at 50% 30%,#48101b,transparent),var(--wine-table);
   }
-  .order-image {
-    inset:0; background:linear-gradient(#22090f 45%,#22090fd6 59%,#22090f00 80%),
-      url(assets/envelopes-hero.webp) 91% bottom / auto min(100vw,55%) no-repeat;
+  .order-image,.order-full { display:none }
+  .order-compact { display:block }
+  .order-layout {
+    width:100%; min-height:min(100svh,67rem); display:grid; align-items:center;
+    padding:max(4.5svh,25px,env(safe-area-inset-top)) 0 max(3.75svh,22px,var(--footroom));
   }
-  .order-image::after { content:none }
+  .order-copy { display:grid; grid-template-columns:minmax(0,1fr); justify-items:center; width:100% }
+  .order .eyebrow { color:#efc899; letter-spacing:.2em }
+  .order h2 {
+    width:100%; font-size:clamp(2.85rem,min(15.35vw,7.45svh),4.6rem); line-height:.97;
+    margin:.36em 0 0;
+  }
+  .order h2 em {
+    display:inline-block; font:400 1.15em/1.04 var(--script); margin:.015em 0 0;
+    transform:rotate(-4deg); color:#ffdaaa; letter-spacing:0;
+  }
+  .order-copy::before {
+    content:""; display:block; grid-row:3; align-self:center;
+    width:var(--pair); aspect-ratio:1; margin:-.5rem 0 -.65rem;
+    background:url(assets/order-pair.webp) center / contain no-repeat;
+    mask-image:linear-gradient(transparent,black 16% 81%,transparent),
+      linear-gradient(90deg,transparent,black 6% 94%,transparent);
+    mask-composite:intersect;
+  }
+  .order-copy > p.order-compact {
+    color:#f8e6d9; max-width:min(86vw,21em); margin:0 auto;
+    font-size:clamp(.93rem,4vw,1.08rem); line-height:1.55; text-wrap:balance;
+  }
   .order-actions {
-    align-items:center; flex-direction:column; gap:9px; margin-top:clamp(24px,3.6svh,37px);
+    align-items:center; flex-direction:column; gap:clamp(5px,1.2svh,13px);
+    margin-top:clamp(19px,3svh,32px);
   }
   .order-actions .ink-link {
-    color:#fff1d9; font-size:.94rem; min-height:44px; padding:0 12px; margin:0;
-    text-shadow:0 1px 5px #200008;
+    color:#ffddaf; font-size:.94rem; min-height:44px;
+    padding:0 12px; margin:0; gap:.62em;
   }
+  .order-actions .ink-link .icon { width:1.18em; height:1.18em }
+  @media (max-height:640px) and (orientation:portrait) {
+    .order-layout { padding-block:max(20px,env(safe-area-inset-top)) max(14px,var(--footroom)) }
+    .order h2 { margin-top:.26em }
+    .order-actions { margin-top:15px; gap:4px }
+    .order-copy > p.order-compact { line-height:1.45 }
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    .order-copy::before { transition:transform 1.55s var(--out) }
+    .order-copy.waiting::before { transform:translateY(4%) scale(.94) rotate(-2deg) }
+  }
+
   .foot {
     width:min(88%,36rem); display:grid; grid-template-columns:1fr 1fr;
     align-items:center; gap:7px; padding:1.5rem 0 calc(.94rem + var(--footroom));
@@ -346,20 +381,25 @@
   .run-fold { right:calc(100% + 3vw) }
   .bench-order { width:min(36vw,17.3rem); min-height:46px; gap:.68em; font-size:clamp(.82rem,1.95vw,.975rem) }
 
-  .order-layout { padding:4svh 0; margin-left:var(--edge); width:52%; min-height:100svh; display:grid; align-items:center }
-  .order-copy { text-align:left }
-  .order .eyebrow { justify-content:flex-start }
-  .order .eyebrow::after { content:none }
-  .order h2 { font-size:clamp(2.15rem,6.02vw,3.8rem) }
-  .order h2 br { display:none }
-  .order h2 em { margin-left:.15em }
-  .order-copy > p:not(.eyebrow) { font-size:clamp(.875rem,1.86vw,1rem); margin:.82em 0; text-wrap:pretty }
-  .order-actions { align-items:flex-start; margin-top:1rem; gap:4px }
-  .order-actions .ink-link { padding:0 }
-  .order-image {
-    background:linear-gradient(90deg,#20090f,#20090fe8 42%,#20090f98 54%,transparent 76%),
-      url(assets/envelopes-hero.webp) 72% 50% / cover no-repeat;
+  .order { --pair:min(49vw,100svh) }
+  .order-layout { padding:4svh var(--edge); min-height:100svh }
+  .order-copy {
+    grid-template-columns:repeat(2,minmax(0,1fr)); justify-items:start;
+    align-content:center; text-align:left; min-height:0;
   }
+  .order-copy::before {
+    grid-area:1/2/5/3; justify-self:center;
+    height:var(--pair); margin-block:calc(var(--pair) * -.12);
+  }
+  .order .eyebrow { justify-content:flex-start; align-self:end }
+  .order .eyebrow::after { content:none }
+  .order h2 { font-size:clamp(2rem,min(5.85vw,11.8svh),3.7rem); margin:.29em 0 .45em; align-self:center }
+  .order h2 br { display:none }
+  .order h2 em { font-size:1.035em }
+  .order-copy > p.order-compact { font-size:clamp(.875rem,1.86vw,1rem); margin:0; text-wrap:pretty; align-self:center }
+  .order-actions { width:100%; align-self:start; align-items:flex-start; margin-top:1.1rem; gap:4px }
+  .order-actions .ink-link { padding:0 }
+
   .foot { grid-template-columns:auto auto auto auto; width:calc(100% - var(--edge)*2); max-width:none }
   .foot .back-top { grid-area:1/4 }
   .foot [href="#atelier"],.foot [href="#collection"] { justify-self:center }

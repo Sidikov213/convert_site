@@ -31,11 +31,11 @@ test('Blank wishes and inactive custom dimensions never get shared', () => {
   assert(!text.includes('Пожелания'));
 });
 test('All local file references exist in the distributable',() => {
-  for (const file of ['index.html','styles.css','atelier.css','script.js','motion.js']) {
+  for (const file of ['index.html','styles.css','atelier.css','bench.css','bench.js','script.js','motion.js']) {
     const source = readFileSync(new URL('../docs/'+file,import.meta.url),'utf8');
     const paths = [...source.matchAll(/(?:href="|src="|url\(["']?| from ')(?!https:|#)([^"'\)\s#]+)/g)];
     for (const [,path] of paths) {
-      assert(existsSync(new URL('../docs/'+path,import.meta.url)),file + ' misses ' + path);
+      assert(existsSync(new URL('../docs/'+path.split('?')[0],import.meta.url)),file + ' misses ' + path);
     }
   }
 });

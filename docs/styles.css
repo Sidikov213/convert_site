@@ -325,50 +325,9 @@ img { max-width: 100%; height: auto }
 .theme-purpose { font-size: .9375rem }
 .theme-caption { margin: 1.65rem 0 1.9rem; max-width: 32rem; font-size: 1.055rem; line-height: 1.6; min-height: 3.2em; color: #f7e6d9 }
 
-/* Craft and ordering */
-.craft {
-  position: relative; overflow: clip;
-  background: linear-gradient(110deg, #fff9f18c,#fffaf3a1),url(assets/table.webp) 16% center/240% 150%;
-}
-.craft-grid {
-  display: grid; grid-template-columns: 1fr 1fr; grid-template-areas: "intro photo" "steps photo"; gap: 2rem 10%;
-  align-items: center; align-content: center; padding: clamp(90px,9vw,162px) 2%;
-}
-.craft-intro { grid-area: intro; align-self: end }
-.craft h2,.order h2 { margin: .34em 0 .4em -.035em; font-size: clamp(4.5rem,6.4vw,8rem) }
-.craft h2 em { color: var(--wine) }
-.craft-intro > p:not(.eyebrow),.order-copy > p:not(.eyebrow) { font-size: clamp(1.05rem,1.25vw,1.25rem); color: var(--text); max-width: 27em; line-height: 1.66 }
-.craft-steps { grid-area: steps; align-self: start }
-.folds { border-top: 1px solid var(--faint-line); margin-bottom: 2.2rem }
-.folds details { border-bottom: 1px solid var(--faint-line) }
-.folds summary { list-style: none; padding: 1.07rem 0; cursor: pointer; font: 550 clamp(1.65rem,2.15vw,2.4rem)/1.12 var(--serif); letter-spacing: -.03em; display: flex; align-items: center; justify-content: space-between; gap: 1em }
-.folds summary::-webkit-details-marker { display:none }
-.folds summary:hover,.folds details[open] summary { color: var(--wine) }
-.folds details p { padding-bottom: 1.35rem; padding-right: 1em; color: var(--text); line-height: 1.65 }
-.plus { display: block; position: relative; width: .66em; height: .66em; margin-right: .25em }
-.plus::before,.plus::after { content: ""; position: absolute; top: 50%; left: 0; width: 100%; height: 1.45px; background: currentColor; transition: transform .4s var(--out) }
-.plus::after { transform: rotate(90deg) }
-details[open] .plus::after { transform: rotate(180deg) }
-.craft-frame { grid-area: photo; position: relative; margin-inline: auto; width: 94%; max-width: 600px }
-.craft-window { position: relative; overflow: hidden; aspect-ratio: .77; background-color: #602125; cursor: zoom-in }
-.craft-photo { width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none }
-.lens {
-  position: absolute; z-index: 1; width: min(52%,290px); aspect-ratio: 1; top: 59%; left: 53%; border-radius: 50%;
-  border: 5px solid #f9eacf; background: url(assets/envelope-craft.webp) 53% 59% no-repeat;
-  box-shadow: 0 14px 40px #2c0f0b5c, inset 0 0 20px #00000030, inset 0 0 0 2px #78321044;
-  transform: translate(-50%,-50%) scale(.6); transition: opacity .32s,transform .56s var(--out); opacity: 0;
-  pointer-events: none;
-}
-.craft-window.zoom { touch-action: none; cursor: zoom-out }
-.zoom .lens { opacity: 1; transform: translate(-50%,-50%) scale(1) }
-.magnify { position: absolute; right: 1.3rem; bottom: 1.3rem; background: #fff3e1; color: var(--wine); border-radius: 50%; width: 54px; height: 54px; display:grid; place-items:center; z-index: 2 }
-.magnify:hover,.zoom .magnify { color: var(--cream); background: var(--wine) }
-.zoom .magnify svg { transform: rotate(45deg) }
-.craft-signature {
-  position: absolute; bottom: -.57em; right: -5%; white-space: nowrap; padding: .18em .7em .12em;
-  color: var(--wine); background-color: var(--cream); transform: rotate(-6deg);
-  font: 400 clamp(1.8rem,2.8vw,3rem)/1.2 var(--script);
-}
+/* Ordering */
+.order h2 { margin: .34em 0 .4em -.035em; font-size: clamp(4.5rem,6.4vw,8rem) }
+.order-copy > p:not(.eyebrow) { font-size: clamp(1.05rem,1.25vw,1.25rem); color: var(--text); max-width: 27em; line-height: 1.66 }
 .order { background: #20090f; color: var(--cream); position:relative; isolation: isolate; overflow:hidden; overflow:clip }
 .order-image {
   position:absolute; inset: -4% -2%; z-index: -1;
@@ -392,7 +351,6 @@ details[open] .plus::after { transform: rotate(180deg) }
   .main-nav { font-size: .9rem; gap: 29px }
   .header-tools { gap: 9px }
   .brand { font-size: 2.75rem }
-  .craft-grid { gap: 2rem 6%; padding-inline: 1% }
   .collection-inner { column-gap: 7%; padding-inline: 1% }
   .theme-purpose { font-size: .875rem }
   .theme-caption { min-height: 4.8em }
@@ -412,8 +370,6 @@ details[open] .plus::after { transform: rotate(180deg) }
   .theme-name { font-size: 1.6rem }
   .theme-caption { font-size: 1rem }
   .themes .i-spark { width:13px }
-  .craft-frame { width:100% }
-  .craft-window { aspect-ratio: .635 }
   .order-copy { width: 52% }
   .order-image { background-position: center,37% center }
   .order-image::after { content: ""; position: absolute; inset:0; background: linear-gradient(90deg, #20090fe6, #20090f60 52%,transparent 75%) }
@@ -434,14 +390,8 @@ details[open] .plus::after { transform: rotate(180deg) }
   .themes button { gap: 14px; padding-block: .94rem }
   .theme-caption { min-height: 3.2em; margin-block:1.45rem; text-wrap: pretty }
   .collection-controls .btn { width:100% }
-  .craft-grid { grid-template-columns: 1fr; grid-template-areas: "intro" "photo" "steps"; padding: 76px 0; width: min(520px,100% - var(--side)*2) }
-  .craft h2,.order h2 { font-size: clamp(3.8rem,13.4vw,5.4rem) }
-  .craft-intro > p:not(.eyebrow),.order-copy > p:not(.eyebrow) { font-size: 1rem }
-  .craft-frame { margin-bottom: 1.35rem }
-  .craft-signature { right: -2% }
-  .craft-window { aspect-ratio: 1.05 }
-  .lens { width: 45% }
-  .magnify { width: 46px; height: 46px; right: 1rem; bottom: 1rem }
+  .order h2 { font-size: clamp(3.8rem,13.4vw,5.4rem) }
+  .order-copy > p:not(.eyebrow) { font-size: 1rem }
   .order-layout { padding: 78px 0 clamp(230px,71vw,465px); width: min(520px,100% - var(--side)*2) }
   .order-copy { width: 100% }
   .order-actions { gap: 1.55rem; margin-top: 1.9rem }

@@ -17,7 +17,7 @@ function inline(path) {
 }
 
 const pictures = new Map();
-const css = ['styles.css','atelier.css','scenes.css','post.css'].map(read).join('\n').replace(
+const css = ['styles.css','atelier.css','scenes.css','post.css','bench.css'].map(read).join('\n').replace(
   /url\(["']?(assets\/[-.\/a-z0-9]+)["']?\)/gi,
   (_,asset) => {
     if (!asset.endsWith('.webp')) return 'url("' + inline(asset) + '")';
@@ -27,7 +27,7 @@ const css = ['styles.css','atelier.css','scenes.css','post.css'].map(read).join(
 );
 const embedded = [...pictures].map(([path,name]) => name + ':url("' + inline(path) + '");').join('\n');
 
-const modules = ['motion','letters','collection','sound','sketch','builder','air','stage','pen','foil','star','reader','souvenir','post','script'];
+const modules = ['motion','letters','collection','sound','sketch','builder','air','stage','pen','foil','star','reader','souvenir','post','bench','script'];
 const scripts = modules.map(name => read(name + '.js')
   .replace(/^import .*?;\s*$/gm,'')
   .replace(/^export /gm,'')
@@ -38,7 +38,7 @@ const licenses = readdirSync(resolve(root,'assets/fonts')).filter(file => file.e
 const symbols = read('icons.svg').replaceAll('<symbol id="','<symbol id="atelier-icon-').replace('<svg ', '<svg width="0" height="0" class="filters" aria-hidden="true" ');
 const page = read('index.html')
   .replace(/^\s*<link rel="(?:preload|stylesheet)"[^>]+>\s*$/gm,'')
-  .replace('<script type="module" src="script.js"></script>','')
+  .replace(/<script type="module" src="script\.js(?:\?[^"]*)?"><\/script>/,'')
   .replace('</head>',() => '<style data-bundle>\n:root {\n' + embedded + '\n}\n' + css + '\n</style>\n</head>')
   .replace('<body>',() => '<body>\n' + symbols)
   .replaceAll('href="icons.svg#','href="#atelier-icon-')

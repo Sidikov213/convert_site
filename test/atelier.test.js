@@ -154,25 +154,77 @@ test('The final order action remembers the collection while preserving a private
   assert.equal(send().search,'');
   assert.deepEqual(errors,[]);
 });
-test('The magnifier supports keyboard controls and workshop details open one at a time',async () => {
-  const box = get('.craft-window');
-  box.getBoundingClientRect = () => ({width:480,height:550,left:10,top:200});
-  Object.defineProperty(get('.craft-photo'),'naturalWidth',{value:1024});
-  Object.defineProperty(get('.craft-photo'),'naturalHeight',{value:1536});
-  const magnifier = get('.magnify');
-  magnifier.click();
-  assert.equal(magnifier.getAttribute('aria-pressed'),'true');
-  const pos = get('.lens').style.left;
-  magnifier.dispatchEvent(new window.KeyboardEvent('keydown',{key:'ArrowRight'}));
-  assert.notEqual(get('.lens').style.left,pos);
-  magnifier.dispatchEvent(new window.KeyboardEvent('keydown',{key:'Escape'}));
-  assert.equal(magnifier.getAttribute('aria-pressed'),'false');
-  // Let the initially open <details> dispatch its first native toggle event.
-  await new Promise(resolve => setTimeout(resolve,0));
-  const toggled = new Promise(resolve => get('[data-detail="1"]').addEventListener('toggle',resolve,{once:true}));
-  click('[data-detail="1"] summary');
-  await toggled;
-  assert(get('[data-detail="1"]').open && !get('[data-detail="0"]').open);
+test('The three folding stops and range are usable with reduced motion',()=>{
+  const rail=get('.fold-timeline');
+  assert.equal(rail.value,'100');
+  click('[data-mark="0"]');
+  assert.equal(rail.value,'0');
+  assert.equal(get('.bench-piece').style.getPropertyValue('--high'),'180deg');
+  assert.equal(get('.bench-piece .finished').style.opacity,'0');
+  click('[data-mark="50"]');
+  assert.equal(rail.value,'50');
+  assert.equal(get('.calling-card').style.visibility,'visible');
+  assert.equal(get('.bench-piece').style.getPropertyValue('--low'),'0deg');
+  rail.value='82';
+  rail.dispatchEvent(new window.Event('input'));
+  assert.equal(get('.bench-pour').style.opacity,'1');
+  assert.equal(get('.bench-brass').style.opacity,'1');
+  click('.run-fold');
+  assert.equal(rail.value,'100');
+  assert.equal(get('.bench-piece .seal').style.opacity,'1');
+  click('.bench-view');
+  assert.equal(rail.value,'0');
+  click('[data-mark="100"]');
+  assert.equal(get('.fold-labels [aria-current]').textContent,'Печать');
+  assert.deepEqual(errors,[]);
+});
+test('Every workshop design transfers to the order independently of the hero and the collection',()=>{
+  const current=get('.hero-envelope').dataset.paper;
+  const old=get('#collection').dataset.current;
+  for(const paper of ['pearl','midnight','sage','garnet']){
+    click('[data-sheet="'+paper+'"]');
+    for(const wax of ['wine','cream','gold']){
+      click('[data-imprint="'+wax+'"]');
+      const piece=get('.bench-piece');
+      assert.equal(piece.dataset.paper,paper);
+      assert.equal(piece.dataset.wax,wax);
+      click('.bench-order');
+      assert(get('#builder').open);
+      assert.equal(get('.model').dataset.paper,paper);
+      assert.equal(get('.model').dataset.wax,wax);
+      assert(get('input[name=cord]').checked);
+      assert.equal(get('input[name=flower]').checked,['sage','pearl'].includes(paper));
+      assert.equal(get('.hero-envelope').dataset.paper,current);
+      assert.equal(get('#collection').dataset.current,old);
+      click('#builder .close');
+    }
+  }
+  assert.deepEqual(errors,[]);
+});
+test('Releasing a swatch outside the stage or losing focus does not change it or lock the next drag',()=>{
+  const stage=get('.bench-view'), sample=get('[data-sheet=midnight]');
+  stage.getBoundingClientRect=()=>({left:75,right:350,top:60,bottom:400});
+  const point=(target,kind,x,y)=>target.dispatchEvent(new window.PointerEvent(kind,{
+    isPrimary:true,bubbles:true,button:0,pointerId:6,clientX:x,clientY:y
+  }));
+  const old=globalThis.getComputedStyle;
+  globalThis.getComputedStyle=window.getComputedStyle;
+  for(const action of ['blur','pointercancel','outside','inside']){
+    point(sample,'pointerdown',510,170);
+    point(window,'pointermove',300,170);
+    assert(get('.bench-carry'));
+    assert(stage.classList.contains('over'));
+    if(action==='blur')window.dispatchEvent(new window.Event('blur'));
+    else point(window,action==='pointercancel'?action:'pointerup',action==='outside'?490:214,170);
+    assert(!document.querySelector('.bench-carry'));
+    assert(!stage.classList.contains('over'));
+    assert.equal(get('.bench-piece').dataset.paper,action==='inside'?'midnight':'garnet');
+  }
+  globalThis.getComputedStyle=old;
+  point(stage,'pointerdown',245,160);
+  point(window,'pointermove',185,160);
+  point(window,'pointerup',170,160);
+  assert.equal(get('.fold-timeline').value,'50');
   assert.deepEqual(errors,[]);
   window.close();
 });

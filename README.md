@@ -8,7 +8,9 @@
 
 ## Публикация на GitHub Pages
 
-GitHub Pages публикует содержимое `/docs` из ветки `main`. Для обновления сайта отправьте изменения в эту ветку. В настройках Pages выбран режим **Deploy from a branch**. Папки `test` и `tools` находятся за пределами сайта.
+[GitHub Pages](https://sidikov213.github.io/convert_site/) публикует сайт из корня ветки [gh-pages](https://github.com/Sidikov213/convert_site/tree/gh-pages). Исходники, тесты и инструмент для автономной сборки находятся в ветке `main`.
+
+Чтобы обновить сайт после изменения `main`, скопируйте содержимое папки `docs`, включая `.nojekyll`, в корень `gh-pages` и отправьте изменения на GitHub. Сборку и публикацию можно проверить в [Actions](https://github.com/Sidikov213/convert_site/actions).
 
 ## Как открыть
 

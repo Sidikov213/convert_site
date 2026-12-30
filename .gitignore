@@ -1,0 +1,6 @@
+node_modules/
+*.tar
+*.zip
+/Лист.html
+/List.html
+/List-Night.html

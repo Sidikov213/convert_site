@@ -198,7 +198,11 @@ export function touchLetter(letter,reader,air,current,select,sound){
     swipe?.cancel();
     finishIntro();
     swallow=false;
-    hold={id:e.pointerId,x:e.clientX,y:e.clientY,start:e.timeStamp,width:Math.max(letter.offsetWidth,160),axis:'',progress:0};
+    // On phones, a vertical drag on the paper scrolls the page. Only the seal
+    // captures that gesture. A tap or a sideways swipe can start anywhere.
+    const panPage=e.pointerType==='touch' && !e.target.closest('.seal') &&
+      getComputedStyle(letter).getPropertyValue('touch-action').includes('pan-y');
+    hold={id:e.pointerId,x:e.clientX,y:e.clientY,start:e.timeStamp,width:Math.max(letter.offsetWidth,160),axis:'',progress:0,panPage};
     try{letter.setPointerCapture(e.pointerId)}catch{}
   });
   function move(e){
@@ -206,7 +210,7 @@ export function touchLetter(letter,reader,air,current,select,sound){
     const dx=e.clientX-hold.x,dy=e.clientY-hold.y;
     if(!hold.axis){
       if(Math.hypot(dx,dy)<7)return;
-      hold.axis=Math.abs(dx)>Math.abs(dy)*1.12?'x':dy<0?'pull':'down';
+      hold.axis=Math.abs(dx)>Math.abs(dy)*1.12?'x':hold.panPage?'scroll':dy<0?'pull':'down';
       if(hold.axis==='pull')hold.scrub=reader.startPull(current(),letter);
     }
     if(hold.axis==='x'){

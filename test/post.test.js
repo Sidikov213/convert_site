@@ -51,6 +51,20 @@ const {souvenirHTML}=await import('../docs/souvenir.js');
 await import('../docs/script.js');
 after(()=>{assert.deepEqual(errors,[]);w.close()});
 
+test('On a phone, scroll on the paper and pull only from the seal',t=>{
+  t.mock.method(globalThis,'getComputedStyle',()=>({
+    getPropertyValue:key=>key==='touch-action'?'pan-y pinch-zoom':''
+  }));
+  point('.hero-envelope','pointerdown',160,200);
+  point('.hero-envelope','pointermove',160,120);
+  point('.hero-envelope','pointerup',160,80);
+  assert(!selector('#reader').open);
+  point('.hero-envelope .seal','pointerdown',160,200);
+  point('.hero-envelope','pointerup',160,80);
+  assert(selector('#reader').open);
+  click('#reader .close');
+});
+
 test('Switch four worlds using the envelope itself and honour keyboard controls',()=>{
   click('.turn-paper.paper-prev');
   assert.equal(selector('.hero').dataset.world,'midnight');

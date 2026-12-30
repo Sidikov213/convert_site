@@ -17,7 +17,7 @@ function inline(path) {
 }
 
 const pictures = new Map();
-const css = ['styles.css','atelier.css','scenes.css','post.css','bench.css'].map(read).join('\n').replace(
+const css = ['styles.css','atelier.css','scenes.css','post.css','bench.css','phone.css'].map(read).join('\n').replace(
   /url\(["']?(assets\/[-.\/a-z0-9]+)["']?\)/gi,
   (_,asset) => {
     if (!asset.endsWith('.webp')) return 'url("' + inline(asset) + '")';

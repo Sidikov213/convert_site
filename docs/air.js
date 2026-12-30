@@ -150,7 +150,7 @@ export function makeFlight(c) {
     }
     c.restore();
   }
-  function explosion(now,x,y,w,h,span,kind) {
+  function explosion(now,x,y,w,h,span,kind,mobile) {
     if(kind==='wish')return wish(now,x,y,w,h,span);
     const stamp=kind==='press', swipe=kind==='change', hatch=kind==='open';
     if(now<0 || now>2.65)return;
@@ -163,7 +163,8 @@ export function makeFlight(c) {
       c.beginPath(); c.ellipse(x,y,span*(.086+.64*u),span*(.081+.55*u),-.2,0,tau);
       c.strokeStyle='#ffdc97'; c.lineWidth=span*(.0032-.003*u); c.stroke(); c.restore();
     }
-    for(let i=0;i<dust.length;i++) {
+    const flakes=mobile?80:dust.length;
+    for(let i=0;i<flakes;i++) {
       const [a,b,d,e,f]=dust[i],u=(now-.16*e)/(.6+b*(hatch?1.39:1.04));
       if(u<=0 || u>1)continue;
       const local=1-(1-u)**(1.3+2*d);
@@ -182,7 +183,7 @@ export function makeFlight(c) {
         c.restore();
       }
     }
-    const count=hatch?11:stamp?6:3;
+    const count=mobile?(hatch?5:3):(hatch?11:stamp?6:3);
     for(let k=0;k<count;k++)fly(now/(hatch?2.48:1.93),x,y,w,h,k,span,kind,now);
   }
   function meteor(w,h,t){
@@ -204,12 +205,12 @@ export function makeFlight(c) {
     c.restore();
   }
   function play({width:w,height:h,time:t,span,x=w/2,y=h*.56,windX=0,windY=0,perch=false,ambient=true,move=0,landing=1,
-                 burst=[],trail=[],clear=true,night=false}) {
+                 burst=[],trail=[],clear=true,night=false,mobile=false}) {
     c.save();
     if(clear)c.clearRect(0,0,w,h);
     const scale=min(w,h);
     if(ambient) {
-      const n=w>740?106:63;
+      const n=mobile?36:w>740?106:63;
       for(let j=0;j<n;j++){
         const [u,v,z,d,a]=dust[j];
         const px=w*(u+.045*sin(t*.4+d*tau))-(.035+z*.035)*span*windX;
@@ -250,7 +251,7 @@ export function makeFlight(c) {
       const a=(1-life)**2,px=e.x+sin(7*life+e.x)*4*life,py=e.y-22*life+sin(e.y)*life*24;
       star(px,py,e.r*(1-.5*life),a,life*1.4);
     }
-    for(const e of burst)explosion(t-e.t,e.x,e.y,w,h,e.span||span,e.kind);
+    for(const e of burst)explosion(t-e.t,e.x,e.y,w,h,e.span||span,e.kind,mobile);
     c.restore();
   }
   return {play,moth,star,light};

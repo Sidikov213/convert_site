@@ -29,7 +29,7 @@
   <link rel="stylesheet" href="scenes.css">
   <link rel="stylesheet" href="post.css">
   <link rel="stylesheet" href="bench.css?v=seams-2">
-  <link rel="stylesheet" href="phone.css?v=seams-2" media="(max-width: 760px), (pointer: coarse) and (max-width: 950px) and (max-height: 520px)">
+  <link rel="stylesheet" href="phone.css?v=touch-1" media="(max-width: 760px), (pointer: coarse) and (max-width: 950px) and (max-height: 520px)">
   <script>
     document.documentElement.classList.add('js');
     if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -37,7 +37,18 @@
       setTimeout(() => document.documentElement.classList.remove('arriving'), 3600);
     }
   </script>
-  <script type="module" src="script.js?v=atelier-2"></script>
+  <script type="importmap">
+    {"imports":{
+      "./motion.js":"./motion.js?v=touch-1",
+      "./stage.js":"./stage.js?v=touch-1",
+      "./air.js":"./air.js?v=touch-1",
+      "./reader.js":"./reader.js?v=touch-1",
+      "./collection.js":"./collection.js?v=touch-1",
+      "./bench.js":"./bench.js?v=touch-1",
+      "./sound.js":"./sound.js?v=touch-1"
+    }}
+  </script>
+  <script type="module" src="script.js?v=touch-1"></script>
   <noscript><style>
     [data-build], [data-write], .turn-paper, .hero-meta, .skip-intro, .menu-button, .sound, .invitation, .view-letter, .themes, .pictures .deck figure:not(:first-child), .materials, .bench-console, .bench-hint, #replay{display:none!important}
     .hero-envelope{cursor:default}
@@ -105,7 +116,7 @@
           <a href="#order">Как заказать</a>
         </nav>
         <div class="header-tools">
-          <button type="button" class="sound" aria-label="Включить звук" title="Включить звук" aria-pressed="false">
+          <button type="button" class="sound" aria-label="Выключить звук" title="Выключить звук" aria-pressed="true">
             <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
           </button>
           <span class="hero-action"><button type="button" class="btn outline contact-btn" data-build aria-haspopup="dialog"><svg aria-hidden="true" class="icon i-mail"><use href="icons.svg#mail"/></svg>Заказать <span>конверт</span></button></span>

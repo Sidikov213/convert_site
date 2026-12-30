@@ -9,7 +9,10 @@ const {window} = new JSDOM(readFileSync(new URL('../docs/index.html',import.meta
   url:'https://example.test/', pretendToBeVisual:true
 });
 const {document} = window;
-const errors = [], moves = [], queue = [];
+const errors = [], moves = [], queue = [], played = [];
+window.HTMLMediaElement.prototype.canPlayType = () => 'probably';
+window.HTMLMediaElement.prototype.play = async function () { played.push(this.id) };
+window.HTMLMediaElement.prototype.pause = function () {};
 const tick = () => new Promise(resolve => setImmediate(resolve));
 const el = selector => {
   const box = document.querySelector(selector);
@@ -153,16 +156,16 @@ test('Switching on reduced motion during opening clears the movement instantly',
   preference.dispatchEvent(new Event('change'));
   assert.deepEqual(errors,[]);
 });
-test('Gallery swipes and audio require deliberate input',() => {
+test('Gallery swipes work and the sound switch mutes music and effects together',() => {
   const deck = el('.deck');
   for(const [type,clientX] of [['pointerdown',250],['pointermove',178],['pointerup',130]]) {
     deck.dispatchEvent(new window.PointerEvent(type,{bubbles:true,clientX,clientY:100,pointerId:6,isPrimary:true,button:0}));
   }
   assert.equal(el('#collection').dataset.current,'sage');
-  const played = [];
-  window.HTMLMediaElement.prototype.play = async function () { played.push(this.id) };
-  window.HTMLMediaElement.prototype.pause = function () {};
-  window.HTMLMediaElement.prototype.load = function () {};
+  assert.equal(played[0],'piano');
+  assert.equal(el('.sound').getAttribute('aria-pressed'),'true');
+  played.length = 0;
+  click('.sound');
   click('.hero-envelope');
   click('#reader .close');
   assert.deepEqual(played,[]);

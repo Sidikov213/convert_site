@@ -12,6 +12,14 @@ export function collection(onSelect) {
   let motion = [];
   const top = () => pictures[current];
   const rotation = level => 'rotate(' + (-5 + level*5.2) + 'deg)';
+  let visible = true;
+  if (typeof IntersectionObserver === 'function') {
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .001;
+      if (!visible) stopMotion();
+    }, {threshold:.001});
+    observer.observe(deck);
+  }
 
   function stopMotion() {
     motion.forEach(a => a.cancel());
@@ -33,7 +41,7 @@ export function collection(onSelect) {
       card.style.setProperty('--level',String(level));
       card.setAttribute('aria-hidden',String(level !== 0));
       card.style.removeProperty('transform');
-      if (!canMove()) return;
+      if (!visible || !canMove()) return;
       if (j === previous) {
         motion.push(animate(card,[
           {transform:start || rotation(0),zIndex:6,offset:0},
@@ -49,7 +57,7 @@ export function collection(onSelect) {
         ],{duration:850,easing:glide}));
       }
     });
-    animate(caption,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0px)'}]);
+    if (visible) animate(caption,[{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0px)'}]);
   }
   options.forEach((button,j) => button.addEventListener('click',() => change(j,j < current ? -1 : 1)));
   deck.addEventListener('pointerdown', e => {

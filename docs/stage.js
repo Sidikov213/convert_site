@@ -1,9 +1,9 @@
-import { one, all, reduced, animate, canMove, finishIntro } from './motion.js';
+import { one, all, reduced, animate, canMove, finishIntro, phoneMotion } from './motion.js';
 import { makeFlight } from './air.js';
 
 // Pause the compositor while the stage is covered or below the fold. All
 // time calculations use seconds so slower devices see the same choreography.
-export function makeAtmosphere(host, follow) {
+export function makeAtmosphere(host) {
   const canvas=one('.air',host);
   const none={burst(){}, track(){}, flutter(){}, wake(){}, stop(){}};
   if(!canvas || !window.CanvasRenderingContext2D || !window.requestAnimationFrame) return none;
@@ -11,17 +11,22 @@ export function makeAtmosphere(host, follow) {
   if(!ctx)return none;
   const scene=makeFlight(ctx);
   const hero=host.id==='top';
+  // The mobile canvas travels 16% of the scroll distance with the envelope.
+  const scrollOffset = () => window.scrollY*(phoneMotion.matches ? .84 : 1);
   const world = hero ? one('.still-life',host) : null;
   let w=0,h=0,ratio=1,id=0,visible=true,active=hero;
   let last=0,start=0,elapsed=0,moveAt=-10,mouseX=0,mouseY=0;
   let x,y,span;
   let burst=[],trail=[];
-  let lastPoint;
+  let lastPoint, scrollTimer;
   function size() {
     w=host.clientWidth;
     h=host.clientHeight;
     if(!w||!h) return;
-    ratio=Math.max(.65,Math.min(window.devicePixelRatio || 1,2,Math.sqrt(2450000/(w*h))));
+    // This canvas contains only the flying decorations. Keep the letter,
+    // signature and all of the actual text at the native display resolution.
+    const mobile=phoneMotion.matches;
+    ratio=Math.max(.65,Math.min(window.devicePixelRatio||1,mobile?1.25:2,Math.sqrt((mobile?600000:2450000)/(w*h))));
     const W=Math.round(w*ratio),H=Math.round(h*ratio);
     if(canvas.width!==W||canvas.height!==H){ canvas.width=W;canvas.height=H }
     if(world) {
@@ -36,7 +41,7 @@ export function makeAtmosphere(host, follow) {
     ctx.setTransform(ratio,0,0,ratio,0,0);
   }
   function allowed(){
-    return !document.hidden && !reduced.matches && visible && active && (hero ? !document.querySelector('dialog[open]') : host.open && (host.id!=='post' || !one('#reader').open));
+    return !scrollTimer && !document.hidden && !reduced.matches && visible && active && (hero ? !document.querySelector('dialog[open]') : host.open && (host.id!=='post' || !one('#reader').open));
   }
   let driftX=0,driftY=0;
   function draw(stamp) {
@@ -44,8 +49,10 @@ export function makeAtmosphere(host, follow) {
     if(!allowed())return;
     if(!w||!h) size();
     if(!w||!h)return;
+    const mobile=phoneMotion.matches;
     const frantic=burst.length||trail.length||elapsed-moveAt<1.6;
-    if(stamp-last < (frantic?13:29)) { schedule();return }
+    const interval=mobile ? (frantic||elapsed<1.5 ? 30 : 47) : (frantic?13:29);
+    if(stamp-last < interval) { schedule();return }
     if(!start)start=stamp;
     elapsed=(stamp-start)/1000;
     last=stamp;
@@ -56,12 +63,22 @@ export function makeAtmosphere(host, follow) {
       item.x=r.left+r.width*.5;item.y=r.top+r.height*.5;item.span=r.width;
     }
     driftX+=(mouseX-driftX)*.16; driftY+=(mouseY-driftY)*.16;
-    const sx=8*driftX,sy=8*driftY+(hero?window.scrollY*.16:0);
+    const sx=8*driftX,sy=8*driftY+(hero&&!mobile?window.scrollY*.16:0);
     const perch=hero&&!document.documentElement.classList.contains('cinematic')&&!host.classList.contains('changing');
-    scene.play({width:w,height:h,time:elapsed,x:x+sx,y:y+sy,span,windX:driftX,windY:driftY,perch,trail,burst,night:host.dataset.world==='midnight',landing:elapsed/1.49,move:(elapsed-moveAt)/1.61});
-    schedule();
+    scene.play({
+      width:w,height:h,time:elapsed,x:x+sx,y:y+sy,span,windX:driftX,windY:driftY,
+      perch,trail,burst,mobile,ambient:hero||!mobile,night:host.dataset.world==='midnight',
+      landing:elapsed/1.49,move:(elapsed-moveAt)/1.61
+    });
+    // Once the last effect clears, mobile dialogs sleep until the next interaction.
+    if(hero || !mobile || burst.length || trail.length) schedule();
   }
-  function schedule(){ if(!id && allowed()) id=window.requestAnimationFrame(draw) }
+  function schedule(){
+    if(!id && allowed()) id=window.requestAnimationFrame(draw);
+  }
+  function now(){
+    return start ? Math.max(elapsed,(performance.now()-start)/1000) : 0;
+  }
   function stop(){
     if(id)window.cancelAnimationFrame(id);
     id=0; start=0; last=0;elapsed=0; moveAt=-10;burst=[];trail=[];lastPoint=null;
@@ -73,43 +90,57 @@ export function makeAtmosphere(host, follow) {
     size();schedule();
   }
   function add(kind,atX=x,atY=y,scale=span,anchor){
-    if(reduced.matches)return;
+    if(reduced.matches || !visible)return;
     if(!hero && !active)wake();
-    burst.push({kind,t:elapsed,x:atX,y:atY,span:scale,anchor});
+    burst.push({kind,t:now(),x:atX,y:atY,span:scale,anchor});
     if(burst.length>2)burst.shift();
     schedule();
   }
   function flutter(){
-    if(elapsed-moveAt>1.63)moveAt=elapsed;
+    const time=now();
+    if(time-moveAt>1.63)moveAt=time;
     schedule();
   }
   function track(px,py) {
     if(reduced.matches||!w||!h||!active)return;
+    if(hero)py+=scrollOffset();
     mouseX=px/w*2-1;
     mouseY=py/h*2-1;
     if(lastPoint&&Math.hypot(lastPoint[0]-px,lastPoint[1]-py)<9)return;
     lastPoint=[px,py];
-    trail.push({x:px,y:py,t:elapsed,r:2.45+3.89*Math.abs(Math.sin(px*23.4+py*.21))});
+    trail.push({x:px,y:py,t:now(),r:2.45+3.89*Math.abs(Math.sin(px*23.4+py*.21))});
     if(trail.length>31)trail.shift();
+    schedule();
     if(hero&&Math.hypot(px-(x+span*.471),py-(y-span*.35))<span*.19)flutter();
   }
   if(hero){
     if(typeof IntersectionObserver==='function'){
-      const observer=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;if(visible)wake()});
+      const observer=new IntersectionObserver(([entry])=>{
+        visible=entry.isIntersecting && entry.intersectionRatio>=.001;
+        if(visible)wake();
+      },{threshold:.001});
       observer.observe(host);
     }
     all('dialog').forEach(dialog=>dialog.addEventListener('close',schedule));
     host.addEventListener('letter-returned',schedule);
     host.addEventListener('pointermove',e=>{
       if(!visible||!active||e.pointerType==='touch'||reduced.matches)return;
-      track(e.clientX,e.clientY+window.scrollY);
+      track(e.clientX,e.clientY);
     },{passive:true});
     host.addEventListener('pointerleave',()=>{mouseX=mouseY=0});
-    host.addEventListener('pointerdown',e=>{
+    // A scroll starts with pointerdown too. Only a completed tap gets a burst.
+    function sparkle(e){
       if(e.target.closest('button,a,.invitation'))return;
       flutter();
-      add('change',e.clientX,e.clientY+window.scrollY,span*.38);
-    });
+      add('change',e.clientX,e.clientY+scrollOffset(),span*.38);
+    }
+    host.addEventListener('pointerdown',e=>{if(!phoneMotion.matches)sparkle(e)});
+    host.addEventListener('click',e=>{if(phoneMotion.matches)sparkle(e)});
+    window.addEventListener('scroll',()=>{
+      if(!phoneMotion.matches||!visible||reduced.matches)return;
+      clearTimeout(scrollTimer);
+      scrollTimer=setTimeout(()=>{scrollTimer=0;schedule()},120);
+    },{passive:true});
     wake();
   } else {
     host.addEventListener('close',()=>{ if(!host.open)stop() });
@@ -138,10 +169,14 @@ export function changeWorld(section,key,air,direction=1) {
   image.classList.add('is-here'); image.style.zIndex='2';
   section.dataset.world=key;
   document.querySelector('meta[name=theme-color]').content={garnet:'#240308',pearl:'#311609',sage:'#081509',midnight:'#03091a'}[key];
-  if(!canMove() || !old)return;
+  if(!canMove() || !old || section.classList.contains('asleep')){
+    section.classList.remove('changing');
+    return;
+  }
   const origin=direction>0?'62% 56%':'38% 56%';
-  animate(old,[{opacity:1,transform:'scale(1)'},{opacity:.66,transform:'scale(1.09)'}],{duration:940});
-  const clip=animate(image,[
+  const mobile=phoneMotion.matches;
+  animate(old,mobile ? [{opacity:1},{opacity:0}] : [{opacity:1,transform:'scale(1)'},{opacity:.66,transform:'scale(1.09)'}],{duration:940});
+  const clip=animate(image,mobile ? [{opacity:0,transform:'scale(1.06)'},{opacity:1,transform:'scale(1)'}] : [
     {clipPath:'circle(0% at '+origin+')',transform:'scale(1.13)',opacity:0},
     {clipPath:'circle(46% at '+origin+')',opacity:1,offset:.49},
     {clipPath:'circle(104% at '+origin+')',transform:'scale(1)',opacity:1}
@@ -220,7 +255,7 @@ export function touchLetter(letter,reader,air,current,select,sound){
         letter.style.translate=fraction*59+'% '+Math.abs(fraction)*-6+'%';
         letter.style.rotate=fraction*23+'deg';
       }
-      air.track(e.clientX,e.clientY+window.scrollY);
+      air.track(e.clientX,e.clientY);
     }else if(hold.axis==='pull'){
       const reach=Math.min(244,hold.width*.47);
       hold.progress=Math.min(1,Math.max(0,-dy/reach));

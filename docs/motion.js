@@ -1,4 +1,5 @@
 export const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+export const phoneMotion = matchMedia('(max-width:760px), (pointer:coarse) and (max-width:950px) and (max-height:520px)');
 export const ease = 'cubic-bezier(.22,1,.36,1)';
 export const glide = 'cubic-bezier(.65,0,.19,1)';
 export const one = (selector, root = document) => root.querySelector(selector);
@@ -48,7 +49,8 @@ function changeStock(model, previous) {
   old.classList.add('old-stock');
   old.style.filter = previous === 'garnet' ? 'none' : 'url(#' + previous + ')';
   stock.before(old);
-  const wipe = animate(stock,[
+  // Fading the filtered paper on phones avoids rasterizing a moving mask.
+  const wipe = animate(stock,phoneMotion.matches ? [{opacity:0},{opacity:1}] : [
     {clipPath:'circle(0% at 50% 66.5%)'},
     {clipPath:'circle(86% at 50% 66.5%)'}
   ],{duration:680,easing:'cubic-bezier(.36,.06,.12,1)'});
@@ -222,6 +224,8 @@ export function motion() {
   const petals = all('.petal');
   const table = one('.table');
   const light = one('.sunlight');
+  const copy = one('.hero-copy');
+  const dust = one('.air',hero);
   let height, heroActive = true, mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
   let previousY = -1;
   const drifting = [1.35, .57, 1.14, 1.65, 1.03];
@@ -233,14 +237,21 @@ export function motion() {
     const s = y / height;
     mx += (tx - mx) * .075;
     my += (ty - my) * .075;
+    copy.style.translate='0 '+ (y*.26)+'px';
+    copy.style.opacity=String(Math.max(0,1-s*2.7));
+    if (phoneMotion.matches) {
+      // Move the existing layers. Updating inherited lighting variables here
+      // invalidates all four floral backgrounds on every scroll frame.
+      letter.style.transform='translate3d(0,'+y*.16+'px,0) rotateZ('+s*9+'deg)';
+      dust.style.transform='translate3d(0,'+y*.16+'px,0)';
+      return;
+    }
     const tilt = 'rotateX(' + (-my*7.4) + 'deg) rotateY(' + mx*10.4 + 'deg)';
     letter.style.setProperty('--light-x', (47 + 65*mx) + '%');
     letter.style.setProperty('--light-y', (18 + 57*my) + '%');
     letter.style.transform = 'translate3d(' + (mx*8) + 'px,' + (my*8 + y*.16) + 'px,0) rotateZ(' + s*9 + 'deg) ' + tilt;
     table.style.setProperty('--table-x', -6*mx + 'px');
     table.style.scale = String(1 + .21*s);
-    one('.hero-copy').style.translate='0 '+ (y*.26)+'px';
-    one('.hero-copy').style.opacity=String(Math.max(0,1-s*2.7));
     table.style.setProperty('--table-y', (-4*my - 6*s) + 'px');
     light.style.transform = 'translate3d(' + (mx*1.6) + '%,' + my + '%,0)';
     petals.forEach((p,i) => {
@@ -252,19 +263,31 @@ export function motion() {
   }
   function schedule() { if (!raf) raf = requestAnimationFrame(frame) }
   function measure() { height = hero.offsetHeight; schedule() }
+  function resetLayers() {
+    mx = my = tx = ty = 0;
+    [letter,light,dust,...petals].forEach(el => el.style.removeProperty('transform'));
+    letter.style.removeProperty('--light-x');
+    letter.style.removeProperty('--light-y');
+    table.style.removeProperty('--table-x');
+    table.style.removeProperty('--table-y');
+    table.style.removeProperty('scale');
+    copy.style.removeProperty('translate');
+    copy.style.removeProperty('opacity');
+  }
+  phoneMotion.addEventListener('change',()=>{resetLayers();measure()});
   measure();
   hero.addEventListener('pointermove', e => {
-    if (e.pointerType === 'touch' || reduced.matches || !heroActive) return;
+    if (e.pointerType === 'touch' || phoneMotion.matches || reduced.matches || !heroActive) return;
     tx = (e.clientX / innerWidth - .5) * 2;
     ty = (e.clientY / innerHeight - .5) * 2;
     schedule();
   });
   hero.addEventListener('pointerleave', () => { tx = ty = 0; schedule() });
   const visibility = new IntersectionObserver(([entry]) => {
-    heroActive = entry.isIntersecting;
+    heroActive = entry.isIntersecting && entry.intersectionRatio >= .001;
     hero.classList.toggle('asleep', !heroActive);
     if (heroActive) schedule();
-  });
+  },{threshold:.001});
   visibility.observe(hero);
   window.addEventListener('scroll', () => { if (heroActive) schedule() }, {passive:true});
   window.addEventListener('resize',measure);
@@ -287,7 +310,7 @@ export function motion() {
     finishIntro();
     if (reduced.matches) {
       all('[data-reveal]').forEach(item => item.classList.remove('waiting'));
-      [letter,table,light,one('.hero-copy'),...petals].forEach(el => el.removeAttribute('style'));
+      resetLayers();
     } else measure();
   });
 }

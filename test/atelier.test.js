@@ -159,12 +159,13 @@ test('The three folding stops and range are usable with reduced motion',()=>{
   assert.equal(rail.value,'100');
   click('[data-mark="0"]');
   assert.equal(rail.value,'0');
-  assert.equal(get('.bench-piece').style.getPropertyValue('--high'),'180deg');
+  assert.equal(get('.wing-top').style.getPropertyValue('--high'),'180deg');
   assert.equal(get('.bench-piece .finished').style.opacity,'0');
   click('[data-mark="50"]');
   assert.equal(rail.value,'50');
+  assert.equal(get('.fold-rail').style.getPropertyValue('--at'),'50%');
   assert.equal(get('.calling-card').style.visibility,'visible');
-  assert.equal(get('.bench-piece').style.getPropertyValue('--low'),'0deg');
+  assert.equal(get('.wing-bottom').style.getPropertyValue('--low'),'0deg');
   rail.value='82';
   rail.dispatchEvent(new window.Event('input'));
   assert.equal(get('.bench-pour').style.opacity,'1');

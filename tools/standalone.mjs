@@ -37,6 +37,7 @@ const licenses = readdirSync(resolve(root,'assets/fonts')).filter(file => file.e
   .map(file => read('assets/fonts/' + file)).join('\n').replaceAll('--','—');
 const symbols = read('icons.svg').replaceAll('<symbol id="','<symbol id="atelier-icon-').replace('<svg ', '<svg width="0" height="0" class="filters" aria-hidden="true" ');
 const page = read('index.html')
+  .replace(/<script type="importmap">[\s\S]*?<\/script>/,'')
   .replace(/^\s*<link rel="(?:preload|stylesheet)"[^>]+>\s*$/gm,'')
   .replace(/<script type="module" src="script\.js(?:\?[^"]*)?"><\/script>/,'')
   .replace('</head>',() => '<style data-bundle>\n:root {\n' + embedded + '\n}\n' + css + '\n</style>\n</head>')

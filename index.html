@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#240308">
+  <title>Вам письмо — ателье «Лист»</title>
+  <meta name="description" content="Потяните за печать, напишите и подпишите своё письмо. Сохраните его для близкого человека или закажите конверт ручной работы в ателье «Лист».">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Вам письмо — ателье «Лист»">
+  <meta property="og:description" content="Потяните за печать и откройте конверт. В ответ можно написать письмо, расписаться на экране и поставить свою печать.">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://sidikov213.github.io/convert_site/">
+  <meta property="og:url" content="https://sidikov213.github.io/convert_site/">
+  <meta property="og:image" content="https://sidikov213.github.io/convert_site/assets/preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="750">
+  <meta property="og:image:alt" content="Бордовый конверт «Лист» с сургучной печатью и золотой бабочкой среди пионов">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preload" as="image" href="assets/envelope.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/view-garnet.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/wax.webp" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/cormorant-garamond-cyrillic-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/great-vibes-cyrillic-normal.woff2">
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/manrope-cyrillic-normal.woff2">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atelier.css">
+  <link rel="stylesheet" href="scenes.css">
+  <link rel="stylesheet" href="post.css">
+  <script>
+    document.documentElement.classList.add('js');
+    if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('arriving');
+      setTimeout(() => document.documentElement.classList.remove('arriving'), 3600);
+    }
+  </script>
+  <script type="module" src="script.js"></script>
+  <noscript><style>
+    [data-build], [data-write], .turn-paper, .hero-meta, .skip-intro, .menu-button, .sound, .invitation, .view-letter, .themes, .pictures .deck figure:not(:first-child), .magnify, #replay{display:none!important}
+    .hero-envelope{cursor:default}
+  </style></noscript>
+</head>
+<body>
+  <svg class="filters" width="0" height="0" focusable="false" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Map the photographed cotton stock's relief to each paper colour. -->
+      <filter id="pearl" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".67 .23 .10 0 0 .67 .23 .10 0 0 .67 .23 .10 0 0 0 0 0 1 0"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues=".21 .67 .84 .915 .961 .989 1 1 1"/>
+          <feFuncG type="table" tableValues=".13 .55 .77 .86 .925 .965 .993 1 1"/>
+          <feFuncB type="table" tableValues=".075 .42 .64 .776 .855 .915 .96 .985 1"/>
+        </feComponentTransfer>
+      </filter>
+      <filter id="sage" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".89 .35 .11 0 .06 .87 .34 .08 0 .092 .7 .28 .12 0 .059 0 0 0 1 0"/>
+      </filter>
+      <filter id="midnight" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".30 .30 .14 0 -.024 .38 .30 .15 0 -.004 .51 .26 .23 0 .028 0 0 0 1 0"/>
+      </filter>
+      <filter id="wax-wine" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".52 .39 .09 0 0 .52 .39 .09 0 0 .52 .39 .09 0 0 0 0 0 1 0"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues=".08 .18 .31 .46 .57 .68 .79 .91 1"/>
+          <feFuncG type="table" tableValues="0 .01 .02 .038 .06 .14 .27 .49 .83"/>
+          <feFuncB type="table" tableValues=".02 .04 .07 .11 .15 .22 .34 .50 .8"/>
+        </feComponentTransfer>
+      </filter>
+      <filter id="wax-cream" color-interpolation-filters="sRGB">
+        <feColorMatrix values=".52 .39 .09 0 0 .52 .39 .09 0 0 .52 .39 .09 0 0 0 0 0 1 0"/>
+        <feComponentTransfer>
+          <feFuncR type="table" tableValues=".16 .37 .66 .84 .925 .966 .99 1 1"/>
+          <feFuncG type="table" tableValues=".08 .23 .48 .7 .83 .91 .96 .99 1"/>
+          <feFuncB type="table" tableValues=".035 .14 .32 .5 .67 .8 .9 .95 1"/>
+        </feComponentTransfer>
+      </filter>
+    </defs>
+  </svg>
+  <a class="skip" href="#collection">Перейти к коллекции</a>
+  <main>
+    <section class="hero" id="top" aria-labelledby="title" data-world="garnet">
+      <div class="table" aria-hidden="true">
+        <div class="world is-here" data-world="garnet"></div>
+        <div class="world" data-world="pearl"></div>
+        <div class="world" data-world="sage"></div>
+        <div class="world" data-world="midnight"></div>
+      </div>
+      <canvas class="air" aria-hidden="true"></canvas>
+      <div class="sunlight" aria-hidden="true"></div>
+      <div class="petals" aria-hidden="true">
+        <span class="petal petal-a"><i></i></span>
+        <span class="petal petal-b"><i></i></span>
+        <span class="petal petal-c"><i></i></span>
+        <span class="petal petal-d"><i></i></span>
+        <span class="petal petal-e"><i></i></span>
+      </div>
+      <header class="masthead wrap">
+        <a class="brand" href="#top" aria-label="Лист, в начало"><svg aria-hidden="true" focusable="false" class="icon i-leaf"><use href="icons.svg#leaf"/></svg><span>Лист</span></a>
+        <nav class="main-nav" aria-label="Навигация">
+          <a href="#collection">Коллекция</a>
+          <a href="#atelier">Мастерская</a>
+          <a href="#order">Как заказать</a>
+        </nav>
+        <div class="header-tools">
+          <button type="button" class="sound" aria-label="Включить звук" title="Включить звук" aria-pressed="false">
+            <span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </button>
+          <span class="hero-action"><button type="button" class="btn outline contact-btn" data-build aria-haspopup="dialog"><svg aria-hidden="true" class="icon i-mail"><use href="icons.svg#mail"/></svg>Заказать <span>конверт</span></button></span>
+          <button type="button" class="menu-button" aria-label="Открыть меню" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">
+            <span></span><span></span>
+          </button>
+        </div>
+      </header>
+
+      <div class="stage wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="rule"></span> Конверты ручной работы</p>
+          <h1 id="title"><span class="headline">Вам</span> <span class="hand">письмо</span></h1>
+          <p class="hero-lead visually-hidden">Откройте конверт, напишите своё письмо и поставьте сургучную печать.</p>
+        </div>
+
+        <button type="button" class="turn-paper paper-prev" aria-label="Предыдущий конверт">
+          <svg aria-hidden="true" viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11h30M22 2l10 9-10 9"/></svg>
+        </button>
+        <div class="still-life">
+          <div class="flight">
+            <button class="hero-envelope" type="button" aria-describedby="gesture-tip" aria-label="Открыть письмо в конверте «Гранат»" aria-haspopup="dialog" data-paper="garnet" data-wax="gold">
+              <span class="envelope" aria-hidden="true">
+              <span class="paper"></span>
+              <span class="cords"></span>
+              <span class="stem" aria-hidden="true"><img src="assets/sprig.webp" width="450" height="676" alt="" draggable="false"></span>
+              <span class="seal"><img src="assets/wax.webp" width="470" height="470" alt="" fetchpriority="high" draggable="false"><span class="shine"></span></span>
+            </span>
+            </button>
+          </div>
+          <span class="invitation" aria-hidden="true">
+            <span>Потяните за печать</span>
+            <svg viewBox="0 0 108 80" fill="none">
+              <path d="M5 72C30 71 59 59 62 45C67 22 33 46 62 48C82 49 95 19 96 5M85 17C89 14 92 10 96 5C97 12 99 16 102 20" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+        <button type="button" class="turn-paper paper-next" aria-label="Следующий конверт">
+          <svg aria-hidden="true" viewBox="0 0 34 22" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11h30M22 2l10 9-10 9"/></svg>
+        </button>
+      </div>
+      <p class="visually-hidden" id="gesture-tip">Потяните печать вверх или нажмите, чтобы открыть письмо. Проведите по конверту в сторону, чтобы сменить бумагу.</p>
+      <div class="hero-meta wrap">
+        <button type="button" class="btn light write-letter" data-write aria-haspopup="dialog">
+          <svg aria-hidden="true" class="icon i-quill"><use href="icons.svg#quill"/></svg><span>Написать письмо</span>
+        </button>
+        <a href="#collection" class="scroll-link">
+          <span class="mouse" aria-hidden="true"></span>Листайте вниз
+        </a>
+        <div class="palette" role="group" aria-label="Цвет конверта">
+          <span class="palette-name" aria-live="polite">Гранат</span>
+          <div class="swatches">
+            <button type="button" data-color="garnet" aria-label="Гранат" aria-pressed="true" title="Гранат"></button>
+            <button type="button" data-color="pearl" aria-label="Жемчуг" aria-pressed="false" title="Жемчуг"></button>
+            <button type="button" data-color="sage" aria-label="Шалфей" aria-pressed="false" title="Шалфей"></button>
+            <button type="button" data-color="midnight" aria-label="Полночь" aria-pressed="false" title="Полночь"></button>
+          </div>
+        </div>
+      </div>
+      <button class="skip-intro" type="button">Пропустить</button>
+    </section>
+
+    <section class="collection" id="collection" aria-labelledby="collection-title" data-current="garnet">
+      <div class="wrap collection-inner">
+        <div class="collection-heading" data-reveal>
+          <p class="eyebrow"><span class="rule"></span>Коллекция</p>
+          <h2 id="collection-title">У каждого письма<br><em>свой характер</em></h2>
+        </div>
+        <div class="pictures" data-reveal>
+          <div class="deck">
+            <figure data-scene="garnet" style="--level:0" >
+              <img src="assets/collection/garnet.webp" width="1000" height="1250" alt="Бордовый конверт с золотой печатью на тёмно-красном бархате" draggable="false" loading="lazy">
+            </figure>
+            <figure data-scene="pearl" style="--level:1" aria-hidden="true">
+              <img src="assets/collection/pearl.webp" width="1000" height="1250" alt="Молочная бумага, золотая нить и нежная веточка сухоцвета" draggable="false" loading="lazy">
+            </figure>
+            <figure data-scene="sage" style="--level:2" aria-hidden="true">
+              <img src="assets/collection/sage.webp" width="1000" height="1250" alt="Оливковый конверт с белыми цветами и светлым сургучом" draggable="false" loading="lazy">
+            </figure>
+            <figure data-scene="midnight" style="--level:3" aria-hidden="true">
+              <img src="assets/collection/midnight.webp" width="1000" height="1250" alt="Чернильно-синяя бумага с золотистой нитью и сургучом" draggable="false" loading="lazy">
+            </figure>
+          </div>
+          <button type="button" class="view-letter" aria-haspopup="dialog"><svg aria-hidden="true" focusable="false" class="icon i-mail"><use href="icons.svg#mail"/></svg><span>Читать письмо</span></button>
+        </div>
+        <div class="collection-controls" data-reveal>
+          <div class="themes" role="group" aria-label="Варианты оформления">
+            <button type="button" data-scene="garnet" aria-pressed="true">
+              <span class="color-chip" data-color="garnet"></span>
+              <span class="theme-name">Гранат</span>
+              <span class="theme-purpose">Для признания</span>
+              <svg aria-hidden="true" focusable="false" class="icon i-spark"><use href="icons.svg#spark"/></svg>
+            </button>
+            <button type="button" data-scene="pearl" aria-pressed="false">
+              <span class="color-chip" data-color="pearl"></span>
+              <span class="theme-name">Жемчуг</span>
+              <span class="theme-purpose">Для приглашения</span>
+              <svg aria-hidden="true" focusable="false" class="icon i-spark"><use href="icons.svg#spark"/></svg>
+            </button>
+            <button type="button" data-scene="sage" aria-pressed="false">
+              <span class="color-chip" data-color="sage"></span>
+              <span class="theme-name">Шалфей</span>
+              <span class="theme-purpose">Для благодарности</span>
+              <svg aria-hidden="true" focusable="false" class="icon i-spark"><use href="icons.svg#spark"/></svg>
+            </button>
+            <button type="button" data-scene="midnight" aria-pressed="false">
+              <span class="color-chip" data-color="midnight"></span>
+              <span class="theme-name">Полночь</span>
+              <span class="theme-purpose">Для мечты</span>
+              <svg aria-hidden="true" focusable="false" class="icon i-spark"><use href="icons.svg#spark"/></svg>
+            </button>
+          </div>
+          <p class="theme-caption" aria-live="polite">Густой винный оттенок, фактурный край и&nbsp;золотая сургучная печать с&nbsp;оттиском листа.</p>
+          <button type="button" class="btn light" data-build="collection" aria-haspopup="dialog"><svg aria-hidden="true" focusable="false" class="icon i-quill"><use href="icons.svg#quill"/></svg><span>Выбрать оформление</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="craft" id="atelier" aria-labelledby="craft-title">
+      <div class="wrap craft-grid">
+        <div class="craft-intro" data-reveal>
+          <p class="eyebrow"><span class="rule"></span>Мастерская «Лист»</p>
+          <h2 id="craft-title">От листа<br>до <em>печати</em></h2>
+          <p>Нажмите на&nbsp;фото и&nbsp;проведите лупой по&nbsp;краю бумаги. Видите тонкие волокна? У&nbsp;каждого конверта они ложатся по-своему.</p>
+        </div>
+        <div class="craft-frame" data-reveal>
+          <div class="craft-window">
+            <img class="craft-photo" src="assets/envelope-craft.webp" width="1024" height="1536" loading="lazy" alt="Мастер формирует сгиб бумажного конверта гладилкой">
+            <div class="lens" aria-hidden="true"></div>
+            <button type="button" class="magnify" aria-label="Рассмотреть бумагу ближе" aria-pressed="false">
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5M8 10.5h5m-2.5-2.5v5"/>
+              </svg>
+            </button>
+          </div>
+          <span class="craft-signature">Сделано вручную</span>
+        </div>
+        <div class="craft-steps" data-reveal>
+          <div class="folds">
+            <details name="process" open data-detail="0">
+              <summary>Бумага <span class="plus"></span></summary>
+              <p>Подбираем оттенок и плотность под то, что вы положите внутрь. Для фотографии и тонкой записки подходит разная бумага.</p>
+            </details>
+            <details name="process" data-detail="1">
+              <summary>Сгиб <span class="plus"></span></summary>
+              <p>Размечаем лист по размеру вложения, вырезаем и вручную намечаем сгибы. Оставляем по краям немного места, чтобы письмо легко вынималось.</p>
+            </details>
+            <details name="process" data-detail="2">
+              <summary>Последний штрих <span class="plus"></span></summary>
+              <p>Можно оставить конверт без украшений или добавить нить, сухоцвет и сургуч. Выберите сочетание в конструкторе и обсудите его с мастером.</p>
+            </details>
+          </div>
+          <button type="button" class="ink-link" data-build aria-haspopup="dialog"><svg aria-hidden="true" focusable="false" class="icon i-quill"><use href="icons.svg#quill"/></svg>Попробовать сочетания</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="order" id="order" aria-labelledby="order-title">
+      <div class="order-image" aria-hidden="true"></div>
+      <div class="wrap order-layout">
+        <div class="order-copy" data-reveal>
+          <p class="eyebrow"><span class="rule"></span>Как заказать</p>
+          <h2 id="order-title">Кому вы<br><em>напишете?</em></h2>
+          <p>Выберите бумагу, печать и&nbsp;детали. Мы&nbsp;соберём ваши пожелания в&nbsp;одно сообщение для мастера.</p>
+          <p>В&nbsp;Telegram вы согласуете оформление, стоимость и&nbsp;сроки. Можно сразу написать нам со&nbsp;своей идеей.</p>
+          <div class="order-actions">
+            <button type="button" class="btn light" data-build aria-haspopup="dialog"><svg aria-hidden="true" focusable="false" class="icon i-quill"><use href="icons.svg#quill"/></svg><span>Заказать конверт</span></button>
+            <a class="ink-link" href="https://t.me/ZAIRIQUE" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" class="icon i-telegram"><use href="icons.svg#telegram"/></svg>@ZAIRIQUE</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <a class="brand" href="#top" aria-label="Лист, в начало"><svg aria-hidden="true" focusable="false" class="icon i-leaf"><use href="icons.svg#leaf"/></svg><span>Лист</span></a>
+      <a href="#collection">Коллекция</a>
+      <a href="#atelier">Мастерская</a>
+      <button type="button" id="replay">Смотреть заставку</button>
+      <a href="#top" class="back-top">Наверх</a>
+    </div>
+  </footer>
+
+  <dialog class="menu" id="menu" aria-label="Навигация">
+    <div class="menu-head"><a class="brand" href="#top" aria-label="Лист, в начало"><svg aria-hidden="true" focusable="false" class="icon i-leaf"><use href="icons.svg#leaf"/></svg><span>Лист</span></a>
+      <button class="close" type="button" aria-label="Закрыть меню" data-close><svg aria-hidden="true" focusable="false" class="icon i-cross"><use href="icons.svg#cross"/></svg></button>
+    </div>
+    <nav aria-label="Меню мастерской">
+      <a href="#collection">Коллекция</a>
+      <a href="#atelier">Мастерская</a>
+      <a href="#order">Как заказать</a>
+    </nav>
+    <button class="btn primary" data-write aria-haspopup="dialog" type="button"><svg aria-hidden="true" class="icon i-quill"><use href="icons.svg#quill"/></svg>Написать письмо</button>
+    <button class="ink-link" data-build aria-haspopup="dialog" type="button">Заказать конверт</button>
+    <a class="ink-link" href="https://t.me/ZAIRIQUE" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" focusable="false" class="icon i-telegram"><use href="icons.svg#telegram"/></svg>@ZAIRIQUE</a>
+  </dialog>
+
+  <dialog class="reader" id="reader" aria-labelledby="note-greeting">
+    <button class="close" type="button" aria-label="Закрыть письмо" data-close><svg aria-hidden="true" focusable="false" class="icon i-cross"><use href="icons.svg#cross"/></svg></button>
+    <canvas class="air" aria-hidden="true"></canvas>
+    <div class="delivery" aria-hidden="true">
+      <div class="envelope">
+        <span class="paper lining"></span>
+        <span class="seal-strip"></span>
+        <span class="insert"></span>
+        <span class="gleam"></span>
+        <span class="paper pocket"></span>
+        <span class="lid">
+          <span class="paper front-flap"></span><span class="paper back-flap"></span>
+        </span>
+        <span class="cords"></span>
+        <span class="stem"><img src="assets/sprig.webp" width="450" height="676" alt=""></span>
+        <span class="seal"><img src="assets/wax.webp" width="470" height="470" alt=""></span>
+      </div>
+    </div>
+    <div class="reading">
+      <article class="note">
+        <svg aria-hidden="true" focusable="false" class="icon i-leaf"><use href="icons.svg#leaf"/></svg>
+        <h2 id="note-greeting">Вам письмо</h2>
+        <div class="note-body"></div>
+        <div class="gold-note" hidden>
+          <span class="afterword" tabindex="-1"></span>
+          <button type="button" aria-label="Сотрите золото пальцем или нажмите, чтобы открыть фразу"><canvas width="920" height="240" aria-hidden="true"></canvas><span>Сотрите золото</span></button>
+        </div>
+        <p class="hand signature"></p>
+        <svg class="autograph" viewBox="0 0 360 108" aria-label="Рукописная подпись" role="img" hidden></svg>
+      </article>
+      <div class="reading-actions">
+        <button class="btn light" type="button" data-write="reader" aria-haspopup="dialog"><svg aria-hidden="true" class="icon i-quill"><use href="icons.svg#quill"/></svg>Написать своё</button>
+        <button type="button" class="order-link" data-build="reader" aria-haspopup="dialog">Заказать конверт</button>
+      </div>
+      <button class="btn light back-to-post" type="button" hidden>Вернуться к письму</button>
+    </div>
+  </dialog>
+
+  <dialog id="post" class="post" data-world="garnet" aria-labelledby="post-title">
+    <div class="post-land" aria-hidden="true"></div>
+    <canvas class="air" aria-hidden="true"></canvas>
+    <div class="postal-heading">
+      <span class="brand"><svg class="icon i-leaf" aria-hidden="true"><use href="icons.svg#leaf"/></svg>Лист</span>
+      <h2 tabindex="-1" id="post-title">Ваше письмо</h2>
+      <button type="button" class="close" aria-label="Закрыть письмо и сохранить черновик в этой вкладке" data-close><svg aria-hidden="true" class="icon"><use href="icons.svg#cross"/></svg></button>
+    </div>
+
+    <form class="post-panel compose">
+      <div class="sheet-field">
+        <svg class="icon i-leaf" aria-hidden="true"><use href="icons.svg#leaf"/></svg>
+        <label class="salute"><span class="visually-hidden">Обращение</span>
+          <input type="text" id="dear" maxlength="48" autocomplete="off" placeholder="Дорогая Маша,">
+        </label>
+        <label class="message-area">
+          <span class="visually-hidden">Текст письма</span>
+          <textarea id="words" maxlength="360" rows="5" required placeholder="О чём давно хотелось сказать?"></textarea>
+        </label>
+        <div class="sheet-tools">
+          <button type="button" class="inspire"><svg aria-hidden="true" class="icon"><use href="icons.svg#spark"/></svg><span>Подсказать начало</span></button>
+          <button type="button" class="add-afterword" aria-expanded="false" aria-controls="extra-line" hidden><svg aria-hidden="true" class="icon"><use href="icons.svg#spark"/></svg><span>Спрятать фразу</span></button>
+          <span class="count-ink">0 / 360</span>
+        </div>
+        <div class="extra-line" id="extra-line" hidden>
+          <label for="ps">Фраза под золотом</label>
+          <input type="text" id="ps" maxlength="60" placeholder="Например, я тебя люблю" autocomplete="off" aria-describedby="ps-tip">
+          <span id="ps-tip">Чтобы прочитать её, нужно стереть золотой слой.</span>
+        </div>
+        <div class="pen">
+          <div class="pen-area">
+            <canvas class="ink-pad" width="1080" height="324" tabindex="0" role="button" aria-label="Распишитесь пальцем или мышью. Нажмите Enter, чтобы напечатать имя."></canvas>
+            <span class="ink-tip"><svg aria-hidden="true" class="icon i-quill"><use href="icons.svg#quill"/></svg>Распишитесь здесь</span>
+          </div>
+          <label class="typed-signature" hidden>
+            <span class="visually-hidden">Ваша подпись</span>
+            <input id="ink-name" type="text" maxlength="32" autocomplete="off" placeholder="Ваша подпись">
+          </label>
+          <div class="pen-tools">
+            <button type="button" class="pen-mode">Ввести имя</button>
+            <button type="button" class="undo" disabled>Отменить штрих</button>
+          </div>
+        </div>
+      </div>
+      <div class="stationery">
+        <div class="mini-place" aria-hidden="true"></div>
+        <div class="material-options">
+          <fieldset>
+            <legend>Бумага<span id="paper-value">Гранат</span></legend>
+            <div class="hues" data-choose="paper">
+              <button type="button" data-color="garnet" title="Гранат" aria-label="Гранат" aria-pressed="true"></button>
+              <button type="button" data-color="pearl" title="Жемчуг" aria-label="Жемчуг" aria-pressed="false"></button>
+              <button type="button" data-color="sage" title="Шалфей" aria-label="Шалфей" aria-pressed="false"></button>
+              <button type="button" data-color="midnight" title="Полночь" aria-label="Полночь" aria-pressed="false"></button>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Сургуч<span id="wax-value">Золото</span></legend>
+            <div class="wax-tones" data-choose="wax">
+              <button type="button" data-tone="gold" title="Золото" aria-label="Золото" aria-pressed="true"><i data-seal="gold"></i></button>
+              <button type="button" data-tone="wine" title="Бордо" aria-label="Бордо" aria-pressed="false"><i data-seal="wine"></i></button>
+              <button type="button" data-tone="cream" title="Айвори" aria-label="Айвори" aria-pressed="false"><i data-seal="cream"></i></button>
+            </div>
+          </fieldset>
+        </div>
+        <button type="submit" class="btn light write-letter seal-letter"><svg class="icon i-mail" aria-hidden="true"><use href="icons.svg#mail"/></svg>Сложить письмо</button>
+        <p class="post-hint">Текст и подпись остаются на вашем устройстве.</p>
+      </div>
+    </form>
+
+    <div class="post-panel press-panel" hidden>
+      <div class="station" aria-hidden="true">
+        <div class="folding-sheet"></div>
+        <div class="wax-pool">
+          <span></span><i></i><i></i><i></i>
+          <svg class="meter" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" pathLength="100"/></svg>
+        </div>
+        <div class="stamp"><img src="assets/stamp.webp" alt="" draggable="false" width="390" height="1170"></div>
+      </div>
+      <button type="button" class="stamp-hit" aria-label="Прижать штамп" hidden></button>
+      <div class="press-prompt">
+        <button type="button" class="btn light write-letter press-now">Поставить печать</button>
+        <p>Потяните штамп вниз или нажмите на него</p>
+        <button type="button" class="order-link edit-again">Изменить письмо</button>
+      </div>
+      <div class="receipt" hidden>
+        <h3>Запечатано</h3>
+        <button type="button" class="open-post">Открыть письмо</button>
+        <div class="parcel-actions">
+          <button class="btn light write-letter save-gift" type="button"><svg aria-hidden="true" class="icon i-mail"><use href="icons.svg#mail"/></svg>Скачать письмо</button>
+          <button class="btn outline save-photo" type="button"><svg aria-hidden="true" class="icon"><use href="icons.svg#picture"/></svg>Сохранить фото</button>
+        </div>
+        <p class="download-tip" role="status">Передайте файл HTML адресату. В браузере он сможет сам открыть конверт.</p>
+        <div class="delivery-options">
+          <button class="order-link edit-again" type="button">Изменить</button>
+          <button class="order-link post-order" type="button">Заказать конверт</button>
+          <button class="order-link another" type="button">Новое письмо</button>
+        </div>
+        <div class="ask-another" hidden>
+          <p>Стереть текст и подпись и начать заново?</p>
+          <div><button type="button" class="order-link keep-it">Оставить</button><button type="button" class="order-link clear-post">Стереть</button></div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+
+  <dialog class="builder" id="builder" aria-labelledby="builder-title">
+    <div class="build-layout">
+      <div class="preview">
+        <div class="preview-heading">
+          <span><svg aria-hidden="true" focusable="false" class="icon i-leaf"><use href="icons.svg#leaf"/></svg>Лист</span>
+        </div>
+        <div class="model" data-paper="garnet" data-wax="gold">
+          <span class="envelope" aria-hidden="true">
+              <span class="paper"></span>
+              <span class="cords"></span>
+              <span class="stem" aria-hidden="true"><img src="assets/sprig.webp" width="450" height="676" alt="" draggable="false"></span>
+              <span class="seal"><img src="assets/wax.webp" width="470" height="470" alt="" fetchpriority="high" draggable="false"><span class="shine"></span></span>
+            </span>
+        </div>
+        <div class="preview-actions">
+          <p class="preview-caption" aria-live="polite">Гранат · Золотая печать</p>
+          <button type="button" class="ink-link save-sketch" aria-label="Скачать эскиз конверта" title="Скачать эскиз конверта">
+            <svg aria-hidden="true" focusable="false" class="icon i-picture"><use href="icons.svg#picture"/></svg><span>Скачать эскиз</span>
+          </button>
+        </div>
+      </div>
+      <p class="sketch-status" role="status"></p>
+      <button class="close" type="button" aria-label="Закрыть конструктор" data-close><svg aria-hidden="true" focusable="false" class="icon i-cross"><use href="icons.svg#cross"/></svg></button>
+      <form class="build-form" id="brief">
+        <div class="progress" role="group" aria-label="Этапы оформления">
+          <span aria-current="step">Конверт</span>
+          <span>Детали</span>
+          <span>Заявка</span>
+        </div>
+        <div class="form-content">
+          <h2 tabindex="-1" id="builder-title">Ваш конверт</h2>
+          <div class="step-panel" data-step="0">
+            <fieldset>
+              <legend>Цвет бумаги</legend>
+              <div class="options">
+                <label class="choice">
+                  <input type="radio" name="paper" value="garnet" checked>
+                  <span class="sample" data-color="garnet"></span>
+                  <span>Гранат</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="paper" value="pearl" >
+                  <span class="sample" data-color="pearl"></span>
+                  <span>Жемчуг</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="paper" value="sage" >
+                  <span class="sample" data-color="sage"></span>
+                  <span>Шалфей</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="paper" value="midnight" >
+                  <span class="sample" data-color="midnight"></span>
+                  <span>Полночь</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Сургучная печать</legend>
+              <div class="options">
+                <label class="choice">
+                  <input type="radio" name="wax" value="gold" checked>
+                  <span class="sample" data-seal="gold"></span>
+                  <span>Золото</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="wax" value="wine" >
+                  <span class="sample" data-seal="wine"></span>
+                  <span>Бордо</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="wax" value="cream" >
+                  <span class="sample" data-seal="cream"></span>
+                  <span>Айвори</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="wax" value="none" >
+                  <span class="sample" data-seal="none"></span>
+                  <span>Без печати</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Украшения</legend>
+              <div class="trims">
+                <label><input type="checkbox" name="cord"><span><svg aria-hidden="true" focusable="false" class="icon i-check"><use href="icons.svg#check"/></svg></span>Золотая нить</label>
+                <label><input type="checkbox" name="flower"><span><svg aria-hidden="true" focusable="false" class="icon i-check"><use href="icons.svg#check"/></svg></span>Сухоцвет</label>
+              </div>
+            </fieldset>
+          </div>
+          <div class="step-panel" data-step="1" hidden>
+            <label class="field">Повод
+              <input name="occasion" type="text" list="occasions" maxlength="80" placeholder="Например, свадьба" required>
+              <datalist id="occasions">
+                <option value="Личное письмо"></option>
+                <option value="Свадебное приглашение"></option>
+                <option value="Благодарность"></option>
+                <option value="День рождения"></option>
+                <option value="Подарок"></option>
+              </datalist>
+            </label>
+            <div class="size-fields">
+              <label class="field">Формат
+                <span class="select">
+                  <select name="size">
+                    <option>Подобрать с мастером</option>
+                    <option>Под открытку 10 × 15 см</option>
+                    <option>Под лист А5</option>
+                    <option>Под визитку</option>
+                    <option>Свой формат</option>
+                  </select>
+                </span>
+              </label>
+              <div class="field">
+                <label for="quantity">Количество</label>
+                <span class="counter">
+                  <button type="button" data-count="-1" aria-label="− На один меньше">−</button>
+                  <input type="number" id="quantity" name="quantity" inputmode="numeric" min="1" step="1" max="99999" value="1" required>
+                  <button type="button" data-count="1" aria-label="+ На один больше">+</button>
+                </span>
+              </div>
+            </div>
+            <label class="field dimension" hidden>Размер вложения
+              <input type="text" name="dimensions" placeholder="Например, 12 × 18 см" maxlength="50" disabled>
+            </label>
+            <label class="field">Ваше имя
+              <input type="text" name="name" autocomplete="given-name" maxlength="60" placeholder="Как к вам обращаться?" required>
+            </label>
+            <label class="field"><span>Пожелания <small>по желанию</small></span>
+              <textarea name="details" maxlength="500" rows="3" placeholder="К какой дате нужны конверты? Что ещё важно учесть?"></textarea>
+            </label>
+          </div>
+          <div class="step-panel" data-step="2" hidden>
+            <p class="explanation">Мы подготовили текст для мастера. Проверьте детали и&nbsp;отправьте сообщение в&nbsp;чате Telegram.</p>
+            <div class="summary">
+              <p class="request-text" tabindex="0"></p>
+              <div class="summary-actions">
+                <button type="button" id="copy" class="ink-link"><svg aria-hidden="true" focusable="false" class="icon i-copy"><use href="icons.svg#copy"/></svg><span>Скопировать текст</span></button>
+              </div>
+            </div>
+            <p role="status" id="form-status">Стоимость и сроки обсудите с&nbsp;мастером в&nbsp;переписке с&nbsp;@ZAIRIQUE.</p>
+          </div>
+        </div>
+        <div class="form-buttons">
+          <button type="button" class="prev" hidden>Назад</button>
+          <button type="submit" class="btn primary next">Продолжить</button>
+          <a href="https://t.me/ZAIRIQUE" target="_blank" rel="noopener noreferrer" class="btn primary send" hidden><svg aria-hidden="true" focusable="false" class="icon i-telegram"><use href="icons.svg#telegram"/></svg><span>Открыть Telegram</span></a>
+        </div>
+      </form>
+    </div>
+  </dialog>
+  <audio id="piano" src="assets/audio/atelier.mp3" preload="none" loop></audio>
+  <audio id="fold" src="assets/audio/fold.mp3" preload="none"></audio>
+  <audio id="fx-wings" src="assets/audio/wings.mp3" preload="none"></audio>
+  <audio id="fx-crack" src="assets/audio/crack.mp3" preload="none"></audio>
+  <audio id="fx-ink" src="assets/audio/ink.mp3" preload="none"></audio>
+  <audio id="fx-foil" src="assets/audio/foil.mp3" preload="none"></audio>
+  <audio id="fx-impact" src="assets/audio/impact.mp3" preload="none"></audio>
+  <div id="audio-status" role="status" class="visually-hidden"></div>
+</body>
+</html>

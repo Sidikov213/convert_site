@@ -1,4 +1,4 @@
-import { one, all, paintModel, canMove, animate, ease, glide, reduced, dismiss } from './motion.js';
+import { one, all, paintModel, canMove, animate, ease, glide, reduced, dismiss, phoneMotion } from './motion.js';
 import { papers } from './letters.js';
 import { shootingStar } from './star.js';
 import { makeAtmosphere } from './stage.js';
@@ -135,7 +135,8 @@ export function createReader(sound) {
   }
   function scatter(width){
     const host=one('.envelope',delivery);
-    for(let k=0;k<15;k++){
+    const count=phoneMotion.matches ? 8 : 15;
+    for(let k=0;k<count;k++){
       const flake=document.createElement('i');
       flake.className='flake';
       flake.style.width=Math.max(2,width*(.0045+(k%4)*.0019))+'px';
@@ -166,7 +167,12 @@ export function createReader(sound) {
     }
     const start='translate('+x+'px,'+y+'px) rotate('+angle+') scale('+scale+')';
     const end='translate(0px,0px) rotate(0deg) scale(1)';
-    move(dialog,[
+    // On touch screens a full-screen blur would be recalculated on every
+    // pull. Fade to the paper's existing background color instead.
+    move(dialog,phoneMotion.matches ? [
+      {backgroundColor:'transparent'},
+      {backgroundColor:getComputedStyle(dialog).backgroundColor}
+    ] : [
       {backgroundColor:'rgba(15,3,8,0)',backdropFilter:'blur(0px)'},
       {backgroundColor:'rgba(15,3,8,.51)',backdropFilter:'blur(7px)'}
     ],685);

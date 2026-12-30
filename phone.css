@@ -28,7 +28,11 @@
   /* Retire the offscreen effects while preserving the envelope's focus target. */
   .hero.asleep :is(.table,.air,.petals,.hero-envelope .envelope),
   .hero.asleep .hero-envelope::before { visibility:hidden }
-  .hero-envelope { touch-action:pan-y pinch-zoom }
+  .hero-envelope { touch-action:pan-y pinch-zoom; --light-x:47%; --light-y:18% }
+  .hero .petal { filter:blur(var(--defocus,0px)) }
+  .hero .petal i { transition:none }
+  .hero .world:not(.is-here) { visibility:hidden }
+  .hero.changing .world { visibility:visible }
   .hero-envelope .seal {
     touch-action:none; pointer-events:auto;
     width:22%; filter:drop-shadow(1px 3px 2px #310804a8) drop-shadow(4px 9px 5px #28010b75);
@@ -78,6 +82,7 @@
     :is(.hero,.collection,.craft,.order,.menu) .btn:active { scale:.97 }
   }
 
+  .craft .net { filter:none }
   .craft::before {
     inset:-5.5% 0;
     mask:url(assets/paper-fade.webp) center / 100% 100% no-repeat,
@@ -477,17 +482,20 @@
   #reader {
     --sheet:min(90vw,32rem);
     padding-block:calc(68px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-bottom));
-    background:rgb(24 4 9 / .89); backdrop-filter:blur(9px);
+    background:rgb(24 4 9 / .93); backdrop-filter:none;
   }
-  #reader[data-world=midnight] { background:rgb(3 9 29 / .91) }
-  #reader[data-world=sage] { background:rgb(7 20 9 / .91) }
-  #reader[data-world=pearl] { background:rgb(36 17 9 / .91) }
+  #reader[data-world=midnight] { background:rgb(3 9 29 / .94) }
+  #reader[data-world=sage] { background:rgb(7 20 9 / .94) }
+  #reader[data-world=pearl] { background:rgb(36 17 9 / .94) }
+  #reader .air { mask-image:none }
+  #reader .delivery .gleam { mix-blend-mode:normal }
+  #reader .delivery .envelope { filter:none; box-shadow:0 12px 25px #21030954 }
   #reader .close {
     top:calc(10px + env(safe-area-inset-top)); right:max(14px,env(safe-area-inset-right));
     background:#160711b0;
   }
   #reader .reading { grid-template-columns:minmax(0,1fr); gap:clamp(16px,3.3svh,32px) }
-  #reader .note { min-height:min(25rem,54svh); padding:clamp(21px,4svh,40px) 7.5% }
+  #reader .note { box-shadow:0 6px 24px #16000763; min-height:min(25rem,54svh); padding:clamp(21px,4svh,40px) 7.5% }
   #reader .note .i-leaf { width:clamp(28px,4.35svh,38px); height:auto; aspect-ratio:1; margin-bottom:2svh }
   #reader .note h2 { font-size:clamp(1.64rem,7.5vw,2.15rem); line-height:1.05 }
   #reader .note-body { font-size:clamp(1.16rem,5.3vw,1.425rem); line-height:1.34 }

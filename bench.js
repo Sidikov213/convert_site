@@ -9,6 +9,8 @@ export function workshop(order, sound) {
   const get = selector => one(selector, section);
   const piece = get('.bench-piece'), stage = get('.bench-view');
   const rail = get('.fold-timeline'), control = get('.run-fold');
+  const gauge = get('.fold-rail');
+  const leftWing = get('.wing-left'), rightWing = get('.wing-right'), lowerWing = get('.wing-bottom');
   const labels = all('[data-mark]', section);
   const sheet = get('.calling-card'), stock = get('.finished');
   const panels = all('.plane', piece), flap = get('.wing-top');
@@ -62,12 +64,12 @@ export function workshop(order, sound) {
     const tilt= -4.5-2*right+3.75*low-3.25*high;
     const lifted=(Math.sin(low*Math.PI)*.035+Math.sin(high*Math.PI)*.03);
     piece.style.transform='translateY('+((low-high)*24+3*(1-low)-2*lifted+3*(pour-rise))+'%) rotate('+tilt+'deg) scale('+(zoom+lifted-.028*compress)+')';
-    const prop=(key,n) => piece.style.setProperty('--'+key,n);
-    prop('left',(1-left)*180+'deg');
-    prop('right',(right-1)*180+'deg');
-    prop('low',(low-1)*180+'deg');
-    prop('high',(1-high)*180+'deg');
-    prop('under',1-high);
+    // Keep changing CSS variables local to each hinge and the progress rail.
+    leftWing.style.setProperty('--left',(1-left)*180+'deg');
+    rightWing.style.setProperty('--right',(right-1)*180+'deg');
+    lowerWing.style.setProperty('--low',(low-1)*180+'deg');
+    flap.style.setProperty('--high',(1-high)*180+'deg');
+    flap.style.setProperty('--under',1-high);
     // Fold around the four actual hinges. Switch to the matching complete
     // stock at contact so its real edge fibres and seam shadows are visible.
     panels.forEach(node=>show(node,cover<1));
@@ -107,7 +109,7 @@ export function workshop(order, sound) {
     }
     const rounded = String(Math.round(value));
     if(rail.value!==rounded)rail.value=rounded;
-    section.style.setProperty('--at',value+'%');
+    gauge.style.setProperty('--at',value+'%');
     const step = value<27?0:value<70?1:2;
     if(previousStep!==step) {
       previousStep=step;

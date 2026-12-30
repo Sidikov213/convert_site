@@ -1,11 +1,19 @@
 /* A single tabletop. The same paper and wax images are used by the order form. */
 .craft {
-  position:relative; isolation:isolate; overflow:clip; text-align:center;
+  position:relative; isolation:isolate; overflow:clip visible; text-align:center;
+  z-index:1; background:var(--wine-table);
   --claret:#75192a; --caption:#543221; --rail:#95644370;
   --width:min(35vw,59svh,655px); --stock:min(4.5vw,7.85svh,85px);
   --medal:min(4.55vw,7.9svh,82px);
   --at:100%;
-  background:#faead0 url(assets/bench.webp) center center/100% 100% no-repeat;
+}
+/* Only the tabletop overlaps the adjoining scenes. The controls and their
+   fixed drag preview stay on the original, unmasked hit area. */
+.craft::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:#faead0 url(assets/bench.webp) center / 100% 100% no-repeat;
+  mask:url(assets/paper-fade.webp) center / 100% 100% no-repeat,
+    linear-gradient(transparent 1.8%,black 6% 94%,transparent 98.2%);
 }
 .bench {
   display:flex; flex-direction:column; justify-content:center; align-items:center;
@@ -224,8 +232,8 @@
   .bench { gap:21px }
 }
 @media (max-width:900px),(max-aspect-ratio:1/1) {
+  .craft::before { background-image:url(assets/bench-mobile.webp) }
   .craft {
-    background-image:url(assets/bench-mobile.webp);
     --width:min(70vw,43svh,495px); --medal:clamp(44px,9vw,66px); --stock:clamp(42px,8.5vw,70px)
   }
   .bench { min-height:clamp(756px,100svh,1080px); gap:clamp(14px,2.3svh,30px); padding:clamp(50px,7.25svh,82px) 0 clamp(43px,6.8svh,85px) }

@@ -2,7 +2,8 @@ import { one, all, paintModel, motion, entrance, finishIntro, animate, dismiss }
 import { papers } from './letters.js';
 import { createReader } from './reader.js';
 import { createBuilder } from './builder.js';
-import { collection, workshop } from './collection.js';
+import { workshop } from './bench.js';
+import { collection } from './collection.js';
 import { createSound } from './sound.js';
 import { changeWorld, makeAtmosphere, touchLetter } from './stage.js';
 import { createPost } from './post.js';
@@ -84,5 +85,5 @@ all('[data-build]').forEach(button => {
   });
 });
 
-workshop();
+workshop(openBuilder, playPaper);
 motion();

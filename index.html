@@ -24,10 +24,11 @@
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/cormorant-garamond-cyrillic-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/great-vibes-cyrillic-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/manrope-cyrillic-normal.woff2">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=atelier-2">
   <link rel="stylesheet" href="atelier.css">
   <link rel="stylesheet" href="scenes.css">
   <link rel="stylesheet" href="post.css">
+  <link rel="stylesheet" href="bench.css">
   <script>
     document.documentElement.classList.add('js');
     if (!location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -35,9 +36,9 @@
       setTimeout(() => document.documentElement.classList.remove('arriving'), 3600);
     }
   </script>
-  <script type="module" src="script.js"></script>
+  <script type="module" src="script.js?v=atelier-2"></script>
   <noscript><style>
-    [data-build], [data-write], .turn-paper, .hero-meta, .skip-intro, .menu-button, .sound, .invitation, .view-letter, .themes, .pictures .deck figure:not(:first-child), .magnify, #replay{display:none!important}
+    [data-build], [data-write], .turn-paper, .hero-meta, .skip-intro, .menu-button, .sound, .invitation, .view-letter, .themes, .pictures .deck figure:not(:first-child), .materials, .bench-console, .bench-hint, #replay{display:none!important}
     .hero-envelope{cursor:default}
   </style></noscript>
 </head>
@@ -223,43 +224,82 @@
     </section>
 
     <section class="craft" id="atelier" aria-labelledby="craft-title">
-      <div class="wrap craft-grid">
-        <div class="craft-intro" data-reveal>
-          <p class="eyebrow"><span class="rule"></span>Мастерская «Лист»</p>
-          <h2 id="craft-title">От листа<br>до <em>печати</em></h2>
-          <p>Нажмите на&nbsp;фото и&nbsp;проведите лупой по&nbsp;краю бумаги. Видите тонкие волокна? У&nbsp;каждого конверта они ложатся по-своему.</p>
+      <div class="bench">
+        <div class="bench-heading">
+          <p class="eyebrow"><span class="rule"></span>Мастерская «Лист»<span class="rule"></span></p>
+          <h2 id="craft-title">Соберите <em>свой конверт</em></h2>
+          <p class="bench-hint">Перетащите образцы на конверт или нажмите на них</p>
         </div>
-        <div class="craft-frame" data-reveal>
-          <div class="craft-window">
-            <img class="craft-photo" src="assets/envelope-craft.webp" width="1024" height="1536" loading="lazy" alt="Мастер формирует сгиб бумажного конверта гладилкой">
-            <div class="lens" aria-hidden="true"></div>
-            <button type="button" class="magnify" aria-label="Рассмотреть бумагу ближе" aria-pressed="false">
-              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-                <circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5M8 10.5h5m-2.5-2.5v5"/>
-              </svg>
+
+        <div class="bench-layout">
+          <div class="materials stocks" role="group" aria-labelledby="stock-heading">
+            <h3 id="stock-heading">Бумага</h3>
+            <div class="stock-fan">
+              <button type="button" aria-label="Гранат" title="Гранат" data-sheet="garnet" aria-pressed="true"><span></span></button>
+              <button type="button" aria-label="Жемчуг" title="Жемчуг" data-sheet="pearl" aria-pressed="false"><span></span></button>
+              <button type="button" aria-label="Шалфей" title="Шалфей" data-sheet="sage" aria-pressed="false"><span></span></button>
+              <button type="button" aria-label="Полночь" title="Полночь" data-sheet="midnight" aria-pressed="false"><span></span></button>
+            </div>
+            <span class="material-name">Гранат</span>
+          </div>
+          <button type="button" class="bench-view" aria-label="Повторить сборку конверта">
+            <span class="bench-piece" data-paper="garnet" data-wax="gold" aria-hidden="true">
+              <span class="bench-shadow"></span>
+              <span class="net">
+                <span class="plane base"><span class="paper"></span></span>
+                <span class="calling-card"><svg class="icon" aria-hidden="true"><use href="icons.svg#leaf"/></svg>Для тебя</span>
+                <span class="plane wing-left"><span class="paper"></span></span>
+                <span class="plane wing-right"><span class="paper"></span></span>
+                <span class="plane wing-bottom"><span class="paper"></span></span>
+                <span class="plane wing-top"><span class="paper"></span></span>
+                <span class="paper finished"></span>
+              </span>
+              <span class="cords"></span>
+              <span class="stem"><img src="assets/sprig.webp" width="450" height="676" alt="" draggable="false"></span>
+              <span class="bench-pour"><i></i><i></i><i></i></span>
+              <span class="seal"><img src="assets/wax.webp" width="470" height="470" alt="" draggable="false"><span class="shine"></span></span>
+              <span class="bench-brass"><img src="assets/stamp.webp" width="390" height="1170" alt="" loading="lazy" draggable="false"></span>
+              <span class="bench-sparks"></span>
+            </span>
+          </button>
+          <div class="materials waxes" role="group" aria-labelledby="wax-heading">
+            <h3 id="wax-heading">Сургуч</h3>
+            <div class="wax-row">
+              <button type="button" aria-label="Золото" title="Золото" data-imprint="gold" aria-pressed="true"><img src="assets/wax.webp" width="470" height="470" alt="" draggable="false"></button>
+              <button type="button" aria-label="Бордо" title="Бордо" data-imprint="wine" aria-pressed="false"><img src="assets/wax.webp" width="470" height="470" alt="" draggable="false"></button>
+              <button type="button" aria-label="Айвори" title="Айвори" data-imprint="cream" aria-pressed="false"><img src="assets/wax.webp" width="470" height="470" alt="" draggable="false"></button>
+            </div>
+            <span class="material-name">Золото</span>
+          </div>
+        </div>
+
+        <div class="bench-console">
+          <div class="fold-control">
+            <button type="button" class="run-fold" aria-label="Повторить сборку" title="Повторить сборку">
+              <svg class="rewind-mark" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M4.6 8a8.6 8.6 0 1 1-1 6.7M4.5 2.8V8h5.3"/></svg>
+              <svg class="play-mark" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M6.5 4.8q0-1.6 1.6-.7l12.1 7.1q1.4.8 0 1.6L8.1 19.9q-1.6.9-1.6-.7Z"/></svg>
+              <svg class="pause-mark" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3.3"><path d="M8 4v16M16 4v16"/></svg>
             </button>
+            <div class="fold-ruler">
+              <div class="fold-rail" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
+              <input aria-label="Сборка конверта" class="fold-timeline" type="range" min="0" max="100" step="1" value="100">
+              <div class="fold-labels">
+                <button type="button" data-mark="0">Лист</button>
+                <button type="button" data-mark="50">Сгиб</button>
+                <button type="button" data-mark="100" aria-current="step">Печать</button>
+              </div>
+            </div>
           </div>
-          <span class="craft-signature">Сделано вручную</span>
+          <button type="button" class="btn primary bench-order" aria-haspopup="dialog">
+            <svg class="icon i-quill" aria-hidden="true"><use href="icons.svg#quill"/></svg>
+            <span>Заказать этот конверт</span>
+          </button>
+          <span class="visually-hidden bench-description" aria-live="polite"></span>
         </div>
-        <div class="craft-steps" data-reveal>
-          <div class="folds">
-            <details name="process" open data-detail="0">
-              <summary>Бумага <span class="plus"></span></summary>
-              <p>Подбираем оттенок и плотность под то, что вы положите внутрь. Для фотографии и тонкой записки подходит разная бумага.</p>
-            </details>
-            <details name="process" data-detail="1">
-              <summary>Сгиб <span class="plus"></span></summary>
-              <p>Размечаем лист по размеру вложения, вырезаем и вручную намечаем сгибы. Оставляем по краям немного места, чтобы письмо легко вынималось.</p>
-            </details>
-            <details name="process" data-detail="2">
-              <summary>Последний штрих <span class="plus"></span></summary>
-              <p>Можно оставить конверт без украшений или добавить нить, сухоцвет и сургуч. Выберите сочетание в конструкторе и обсудите его с мастером.</p>
-            </details>
-          </div>
-          <button type="button" class="ink-link" data-build aria-haspopup="dialog"><svg aria-hidden="true" focusable="false" class="icon i-quill"><use href="icons.svg#quill"/></svg>Попробовать сочетания</button>
-        </div>
+        <noscript><a class="btn primary" href="https://t.me/ZAIRIQUE" rel="noopener noreferrer">Написать мастеру</a></noscript>
       </div>
     </section>
+
 
     <section class="order" id="order" aria-labelledby="order-title">
       <div class="order-image" aria-hidden="true"></div>
